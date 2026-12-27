@@ -58,6 +58,7 @@ def strom():
 def see():
     # IMF PortWatch: Schiffe je Tag durch Meerengen und in Häfen, aus Funkdaten der Schiffe
     B='https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/'
+    alt=Z.get('see',{}); ab='2025-01-01' if len(alt.get('hormus',[]))<300 else (D.date.today()-D.timedelta(45)).isoformat()
     def frag(d,w,fe):
         A=[]
         for o in range(0,40000,1000):
@@ -65,24 +66,25 @@ def see():
             if len(L)<1000: return A
         return A
     N={'Strait of Hormuz':'hormus','Bab el-Mandeb Strait':'mandeb','Suez Canal':'suez','Kerch Strait':'kertsch','Windward Passage':'windward','Yucatan Channel':'yucatan'}; X={}
-    for x in frag('Daily_Chokepoints_Data',"date >= '2025-01-01' AND portname IN ("+','.join("'"+n+"'" for n in N)+')','date,portname,n_tanker,n_total'): X.setdefault(N[x['portname']],[]).append([tz(x['date']),x['n_total'],x['n_tanker']])
+    for x in frag('Daily_Chokepoints_Data',"date >= '"+ab+"' AND portname IN ("+','.join("'"+n+"'" for n in N)+')','date,portname,n_tanker,n_total'): X.setdefault(N[x['portname']],[]).append([tz(x['date']),x['n_total'],x['n_tanker']])
     H={}
-    for x in frag('Daily_Ports_Data',"date >= '2025-01-01' AND country IN ('Cuba','Haiti')",'date,country,portcalls,portcalls_tanker'): t=H.setdefault('hafen_'+{'Cuba':'cu','Haiti':'ht'}[x['country']],{}).setdefault(tz(x['date']),[0,0]); t[0]+=x['portcalls'] or 0; t[1]+=x['portcalls_tanker'] or 0
+    for x in frag('Daily_Ports_Data',"date >= '"+ab+"' AND country IN ('Cuba','Haiti')",'date,country,portcalls,portcalls_tanker'): t=H.setdefault('hafen_'+{'Cuba':'cu','Haiti':'ht'}[x['country']],{}).setdefault(tz(x['date']),[0,0]); t[0]+=x['portcalls'] or 0; t[1]+=x['portcalls_tanker'] or 0
     for k in H: X[k]=[[d]+H[k][d] for d in sorted(H[k])]
+    for k,L in alt.items(): da={x[0] for x in X.get(k,[])}; X[k]=sorted([x for x in L if x[0] not in da]+X.get(k,[]))
     if len(X.get('hormus',[]))<300: raise ValueError('zu wenige Tage')
     Z['see']=X
 
 @teil('tote',90)
 def tote():
     # ACLED über HDX: Tote je Monat aus politischer Gewalt
-    import openpyxl
+    from python_calamine import CalamineWorkbook
     X={}
     for k,L in {'ht':['haiti'],'ua':['ukraine'],'sd':['sudan'],'ye':['yemen'],'mm':['myanmar'],'me':['palestine','israel','lebanon','syria','iran','iraq']}.items():
         T=collections.Counter(); E=collections.Counter()
         for n in L:
-            r=json.loads(hol(f'https://data.humdata.org/api/3/action/package_show?id={n}-acled-conflict-data'))['result']; u=[x for x in r['resources'] if 'political_violence' in x['name']][0]['url']; w=openpyxl.load_workbook(io.BytesIO(hol(u,True,t=180)),read_only=True)['Data']; it=w.iter_rows(values_only=True); h=[str(x) for x in next(it)]; y,m,fa,ev=(h.index(q) for q in ('Year','Month','Fatalities','Events'))
+            r=json.loads(hol(f'https://data.humdata.org/api/3/action/package_show?id={n}-acled-conflict-data'))['result']; u=[x for x in r['resources'] if 'political_violence' in x['name']][0]['url']; it=iter(CalamineWorkbook.from_filelike(io.BytesIO(hol(u,True,t=180))).get_sheet_by_name('Data').to_python()); h=[str(x) for x in next(it)]; y,m,fa,ev=(h.index(q) for q in ('Year','Month','Fatalities','Events'))
             for z in it:
-                if z[y] and int(z[y])>=2022: q=(int(z[y]),['January','February','March','April','May','June','July','August','September','October','November','December'].index(z[m])+1); T[q]+=z[fa] or 0; E[q]+=z[ev] or 0
+                if z[y] and int(float(z[y]))>=2022: q=(int(float(z[y])),['January','February','March','April','May','June','July','August','September','October','November','December'].index(z[m])+1); T[q]+=int(float(z[fa] or 0)); E[q]+=int(float(z[ev] or 0))
         X[k]=[[tz(f'{a}-{b:02}-01'),T[(a,b)],E[(a,b)]] for a,b in sorted(T)]
     Z['tote']=X
 

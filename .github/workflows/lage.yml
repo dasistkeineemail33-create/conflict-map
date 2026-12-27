@@ -3,6 +3,10 @@ on:
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
+    inputs:
+      max:
+        description: Neue Schlagzeilen je Karte
+        default: '60'
   push:
     branches: [main, probe]
     paths:
@@ -20,6 +24,7 @@ jobs:
       TMP_L: /tmp/
       GAZ: /tmp/gaz/gaz.json.gz
       HF_HOME: /tmp/hf
+      MAX: '130'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -39,16 +44,24 @@ jobs:
           key: modelle-2
       - name: Hilfsmittel
         run: |
-          python3 -m pip install -q --break-system-packages ctranslate2 sentencepiece huggingface_hub openpyxl
+          python3 -m pip install -q --break-system-packages ctranslate2 sentencepiece huggingface_hub python-calamine
           test -s /tmp/gaz/gaz.json.gz || python3 werkzeug/gaz.py /tmp/gaz/gaz.json.gz
       - name: Zahlen, Gebiete, Warnungen
         run: python3 werkzeug/zahlen.py
       - name: Meldungen sammeln
-        run: node werkzeug/lage.mjs sammeln
+        run: |
+          node werkzeug/texte.mjs sammeln
+          node werkzeug/lage.mjs sammeln
       - name: Übersetzen
-        run: python3 werkzeug/mt.py /tmp/mt-ein.json /tmp/mt-aus.json
+        run: python3 werkzeug/mt.py /tmp/mt-aus.json /tmp/mt-ein.json /tmp/en-ein.json
       - name: Prüfen und zusammenfassen
-        run: node --max-old-space-size=6000 werkzeug/lage.mjs bauen
+        run: |
+          node --max-old-space-size=6000 werkzeug/texte.mjs bauen
+          node --max-old-space-size=6000 werkzeug/lage.mjs bauen
+      - name: Beiträge archivieren
+        continue-on-error: true
+        timeout-minutes: 6
+        run: node werkzeug/archiv.mjs
       - name: Speichern
         run: |
           cd d && rm -rf .git && git init -q -b daten && git config user.name "Karten-Automat" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
