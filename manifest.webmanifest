@@ -1,7 +1,7 @@
 {
  "name": "Conflict-Map",
  "short_name": "Conflict-Map",
- "description": "Lagekarten: Ukraine, Sudan, Naher Osten, Jemen, Myanmar",
+ "description": "Lagekarten: Ukraine, Naher Osten, Sudan, Jemen, Myanmar, Kuba, Haiti",
  "lang": "de",
  "start_url": "./",
  "scope": "./",
