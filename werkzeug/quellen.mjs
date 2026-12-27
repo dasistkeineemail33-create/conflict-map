@@ -1,0 +1,96 @@
+// Nachrichtenquellen des Automaten: [Karte, Kürzel, Sprache, Adresse, Name, Lager]. Lager = Medium einer Kriegspartei oder eines beteiligten Staates.
+export const FEEDS = `ua|pravda|uk|https://www.pravda.com.ua/rss/view_news/|Ukrajinska Prawda|
+ua|ukrinform|uk|https://www.ukrinform.ua/rss/block-lastnews|Ukrinform|ukrainische Staatsagentur
+ua|unian|uk|https://rss.unian.net/site/news_ukr.rss|UNIAN|
+ua|militarnyi|uk|https://militarnyi.com/uk/feed/|Militarnyi|
+ua|armyinform|uk|https://armyinform.com.ua/feed/|ArmyInform|ukrainisches Verteidigungsministerium
+ua|zn|uk|https://zn.ua/ukr/rss/full.rss|Dserkalo Tyschnja|
+ua|rbc|uk|https://www.rbc.ua/static/rss/all.ukr.rss.xml|RBC-Ukraine|
+ua|meduza|ru|https://meduza.io/rss/all|Meduza|
+ua|novayaeu|ru|https://novayagazeta.eu/feed/rss|Nowaja Gaseta Europa|
+ua|zona|ru|https://zona.media/rss|Mediazona|
+ua|tass|ru|https://tass.ru/rss/v2.xml|TASS|russische Staatsagentur
+ua|kommersant|ru|https://www.kommersant.ru/RSS/news.xml|Kommersant|
+ua|genstab|uk|https://t.me/s/GeneralStaffZSU|Generalstab der Ukraine|ukrainische Armee
+ua|luftwaffe|uk|https://t.me/s/kpszsu|Luftwaffe der Ukraine|ukrainische Armee
+ua|deepstate|uk|https://t.me/s/DeepStateUA|DeepState|
+ua|rumod|ru|https://t.me/s/mod_russia|Russisches Verteidigungsministerium|russische Armee
+sd|dabanga|ar|https://www.dabangasudan.org/ar/feed|Radio Dabanga|
+sd|dabangaen|en|https://www.dabangasudan.org/en/feed|Radio Dabanga|
+sd|sudantribune|ar|https://sudantribune.net/feed/|Sudan Tribune|
+sd|ayin|en|https://3ayin.com/en/feed/|Ayin|
+sd|ayinar|ar|https://3ayin.com/feed/|Ayin|
+sd|alnilin|ar|https://www.alnilin.com/feed|Al-Nilin|
+sd|rsf|ar|https://t.me/s/rsfsudan|RSF|RSF-Miliz
+ye|yemenmonitor|ar|https://www.yemenmonitor.com/feed|Yemen Monitor|
+ye|adentm|ar|https://aden-tm.net/feed|Aden Time|
+ye|cratersky|ar|https://cratersky.net/rss|Crater Sky|
+ye|khabar|ar|https://khabaragency.net/rss.php|Khabar|
+ye|ypa|ar|https://ypagency.net/feed|Yemen Press Agency|Huthi-nahe Agentur
+ye|saree|ar|https://t.me/s/army21ye|Sprecher der Huthi-Truppen|Huthi
+mm|dvb|my|https://burmese.dvb.no/feed|DVB|
+mm|dvben|en|https://english.dvb.no/feed/|DVB|
+mm|irrawaddymy|my|https://burma.irrawaddy.com/feed|The Irrawaddy|
+mm|irrawaddy|en|https://www.irrawaddy.com/feed|The Irrawaddy|
+mm|myanmarnow|my|https://myanmar-now.org/mm/feed/|Myanmar Now|
+mm|myanmarnowen|en|https://myanmar-now.org/en/feed/|Myanmar Now|
+mm|shan|my|https://shannews.org/feed|Shan News|
+mm|rfa|my|https://www.rfa.org/burmese/rss2.xml|Radio Free Asia|
+mm|bbcmy|my|https://feeds.bbci.co.uk/burmese/rss.xml|BBC Birma|
+mm|kachin|en|https://kachinnews.com/feed/|Kachin News Group|
+mm|karen|en|https://karennews.org/feed/|Karen News|
+me|ynet|he|https://www.ynet.co.il/Integration/StoryRss1854.xml|Ynet|
+me|walla|he|https://rss.walla.co.il/feed/22|Walla|
+me|haaretz|he|https://www.haaretz.co.il/srv/rss---feedly|Haaretz|
+me|maariv|he|https://www.maariv.co.il/Rss/RssFeedsMivzakiChadashot|Maariv|
+me|aljazeera|ar|https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9|Al Jazeera|
+me|alaraby|ar|https://www.alaraby.co.uk/rss|Al-Araby Al-Jadeed|
+me|shafaq|ar|https://shafaq.com/rss/ar|Shafaq|
+me|enab|ar|https://www.enabbaladi.net/feed/|Enab Baladi|
+me|sana|ar|https://sana.sy/feed/|SANA|syrische Staatsagentur
+me|almanar|ar|https://www.almanar.com.lb/rss|Al-Manar|Hisbollah-Sender
+me|shehab|ar|https://shehabnews.com/rss|Shehab|Hamas-nahe Agentur
+me|irna|fa|https://www.irna.ir/rss|IRNA|iranische Staatsagentur
+me|isna|fa|https://www.isna.ir/rss|ISNA|iranische Agentur
+me|iranintl|fa|https://www.iranintl.com/fa/feed|Iran International|
+me|farda|fa|https://www.radiofarda.com/api/|Radio Farda|US-finanziert
+me|idf|en|https://t.me/s/idfofficial|Israelische Armee|israelische Armee
+cu|cubadebate|es|http://www.cubadebate.cu/feed/|Cubadebate|kubanisches Staatsmedium
+cu|prensalatina|es|https://www.prensa-latina.cu/feed/|Prensa Latina|kubanische Staatsagentur
+cu|14ymedio|es|https://www.14ymedio.com/rss/|14ymedio|
+cu|ddc|es|https://diariodecuba.com/rss.xml|Diario de Cuba|
+cu|cibercuba|es|https://www.cibercuba.com/rss.xml|CiberCuba|
+cu|cubanet|es|https://www.cubanet.org/feed/|CubaNet|US-finanziert
+cu|oncuba|es|https://oncubanews.com/feed/|OnCuba|
+cu|periodico|es|https://www.periodicocubano.com/feed/|Periódico Cubano|
+ht|nouvelliste|fr|https://www.lenouvelliste.com/rss|Le Nouvelliste|
+ht|rezonodwes|fr|https://rezonodwes.com/?feed=rss2|Rezo Nòdwès|
+ht|haitiantimes|en|https://haitiantimes.com/feed/|The Haitian Times|
+ht|vantbef|fr|https://vantbefinfo.com/feed/|Vant Bèf Info|
+ht|juno7|fr|https://www.juno7.ht/feed/|Juno7|`.split('\n').map(z => { const [k, id, l, u, n, p] = z.split('|'); return { k, id, l, u, n, p }; });
+// Schlagzeilen aus Google News je Karte, in der Landessprache
+export const GNEWS = [['ua', 'uk', 'UA', 'ракетний удар OR дрони OR фронт'], ['sd', 'ar', 'EG', 'السودان (الدعم السريع OR الجيش OR غارة OR مسيرة)'], ['ye', 'ar', 'EG', 'اليمن (الحوثي OR غارة OR جبهة OR تعز OR مأرب)'], ['me', 'ar', 'EG', '(غزة OR لبنان OR سوريا) (غارة OR قصف OR توغل)'], ['mm', 'my', 'MM', 'တိုက်ပွဲ OR လေကြောင်းတိုက်ခိုက်'], ['cu', 'es', 'US', 'Cuba (Guantánamo OR militar OR ataque OR portaaviones OR bloqueo)'], ['ht', 'fr', 'FR', 'Haïti (gangs OR police OR attaque OR "Viv Ansanm" OR soldats)']];
+// Kriegsbezug: Wortteile je Sprache. Mindestens eines muss vorkommen, keines aus NEIN.
+export const JA = {
+  uk: /атак|удар|обстріл|загин|поранен|дрон|бпла|шахед|ракет|наступ|фронт|штурм|вибух|\bппо\b|окуп|звільнен|деокуп|зіткнен|бойов|\bбо[їя]х?\b|прилі?т|збит|збил|підрив|евакуац|блекаут|знеструм|полон|генштаб|армі|військ/i,
+  ru: /атак|удар|обстрел|погиб|ранен|дрон|бпла|беспилотник|ракет|наступл|фронт|штурм|взрыв|\bпво\b|освобо[жд]|\bбо[ияё][вх]?\b|сбит|сбил|всу\b|минобороны|эвакуац|воен|арми|войск|нпз|порт .*атак/i,
+  ar: /قصف|غار[ةا]|هجوم|هجمات|قتل|قتيل|مقتل|شهيد|شهداء|استشهاد|جرح|اصاب|إصاب|اشتباك|معار[ك]|مسيّ?ر[ةا]|صاروخ|صواريخ|توغل|سيطر|انفجار|استهداف|نزوح|حصار|جبه[ةا]|مليشيا|ميليشيا|الجيش|هدنة|وقف إطلاق|عبوة|قوات|الحوثي|الدعم السريع|الاحتلال|كمين|اغتيال|طيران/,
+  he: /תקיפ|תקף|תקפ|הותקפ|נהרג|נפצע|פצוע|הרוג|רקט|טיל|כטב|רחפן|צה"ל|צה״ל|חיסול|חוסל|פיגוע|אזעק|ירי\b|לוחמ|לוחם|מחבל|חמאס|חיזבאללה|חות'|פלוגה|גולני|הפסקת האש|חטיב/,
+  fa: /حمله|حملات|موشک|پهپاد|کشته|شهید|شهادت|زخمی|انفجار|جنگ|ارتش|سپاه|بمباران|پدافند|تنگه|نظامی|آتش‌?بس|اسرائیل|صهیونیست|حوثی|انصارالله|حزب‌?الله|حماس/,
+  my: /တိုက်ပွဲ|လေကြောင်း|ဗုံး|သေဆုံး|ဒဏ်ရာ|စစ်တပ်|စစ်ကောင်စီ|သိမ်း|တိုက်ခိုက်|လက်နက်ကြီး|မိုင်း|ဒရုန်း|တပ်ဖွဲ့|ရက္ခိုင့်တပ်တော်|\bAA\b|\bKIA\b|\bPDF\b|\bTNLA\b|\bMNDAA\b|\bKNLA\b|စစ်ဘေး|စစ်ရှောင်/,
+  es: /\bmilitar|ataque|invasi[óo]n|portaaviones|buque|destructor|aviones?\b|\bdrone?s?\b|marines|guant[áa]namo|bloqueo|sancion|apag[óo]n|d[ée]ficit|\bMW\b|petrolero|tanquero|combustible|soldad|tropas|defensa|guerra|amenaza|pent[áa]gono|comando sur|misil|protesta|detenid|fuerzas armadas|\bFAR\b|Rubio|Trump|Hegseth/i,
+  fr: /\bgangs?\b|bandits?|viv ansanm|\bpnh\b|\bpolic|attaque|assaut|tu[ée]e?s?\b|mort|bless|kidnapp|enl[èe]vement|drones?\b|\bgsf\b|\bfrg\b|force de r[ée]pression|d[ée]plac[ée]s|incendi|soldats?|militaires?|op[ée]ration|affrontement|\bballes?\b|massacre|arm[ée]s?\b|fusillade|insécurité|salvador/i,
+  en: /attack|air ?strike|\bstrikes?\b|\bkill|\bdead\b|shell|clash|captur|seiz|\bdrone|missile|troops|soldier|militia|junta|\bgangs?\b|police|\bRSF\b|\barmy\b|offensive|ceasefire|displac|siege|bomb|ambush|wounded|injur|artiller|frontline|massacre|ballistic|terrorist|IDF|Hezbollah|Hamas|kidnap|airport/i };
+export const NEIN = /футбол|хоке|чемпіонат|матч|серіал|гороскоп|рецепт|курс долара|футболист|чемпионат|гороскоп|الدوري|مباراة|منتخب|كأس|الزمالك|الأهلي|ميسي|رونالدو|سعر الدولار|كورونا|כדורגל|ליגת|מכבי|הפועל תל|אירוויזיון|תאונת דרכים|קורקינט|فوتبال|لیگ برتر|پرسپولیس|استقلال|سینما|بورس|ဘောလုံး|béisbol|Serie Nacional|telenovela|hor[óo]scopo|receta|f[úu]tbol|football|championnat|match|musique|concert|recipe|box office|premier league|Bitcoin/i;
+// Länder für die Ortssuche je Karte
+export const LAND = { ua: ['UA', 'RU'], sd: ['SD'], ye: ['YE', 'SA'], mm: ['MM'], me: ['PS', 'LB', 'IL', 'SY', 'IR', 'IQ', 'JO'], cu: ['CU'], ht: ['HT'] };
+// Gehört die Schlagzeile zu diesem Konflikt? Text oder Anriss muss ihn nennen, sonst zählt nur ein erkannter Ort.
+export const THEMA = {
+  ua: /укра[їи]н|\bзсу\b|\bвсу\b|росі[йя]|росси|\bрф\b|окупант|оккупант|крим|крым|донбас|донеч|луган|курськ|курск|б[єе]лгород|ки[єе]в|київ|генштаб|шахед|\bппо\b|\bпво\b|азов|запор[іо]|херсон|харк|харьк|одес|дніпр|днепр/i,
+  sd: /سودان|الدعم السريع|دارفور|كردفان|خرطوم|الفاشر|البرهان|حميدتي|الأبيض|كسلا|القضارف|بورتسودان|الجيش|Sudan|RSF|Darfur|Kordofan|Khartoum|Fasher|SAF\b/i,
+  ye: /يمن|حوثي|صنعاء|عدن|مأرب|تعز|حضرموت|الحديدة|شبوة|أبين|الضالع|لحج|صعدة|حجة|البيضاء|الانتقالي|القوات المسلحة|السعودي/i,
+  mm: /စစ်ကောင်စီ|စစ်တပ်|ရက္ခိုင်|အာရက္ခ|\bAA\b|\bKIA\b|\bPDF\b|\bTNLA\b|\bMNDAA\b|\bKNLA\b|\bKNU\b|စစ်ရှောင်|စစ်ဘေး|လေကြောင်း|Myanmar|junta|Rakhine|Arakan|Karen|Kachin|\bShan\b|\bChin\b|Kayah|Karenni|Sagaing|Mandalay|resistance|regime/i,
+  me: /ישראל|צה"ל|צה״ל|חמאס|חיזבאללה|איראן|עזה|לבנון|סוריה|חות'|שומרון|חברון|ג'נין|מחבל|טיל|כטב|غزة|غزّ|لبنان|سوري|إسرائيل|اسرائيل|الاحتلال|إيران|ايران|العراق|حزب الله|حماس|القدس|الضفة|الخليل|جنين|نابلس|رفح|هرمز|ایران|اسرائیل|صهیونیست|آمریکا|لبنان|غزه|سوریه|عراق|سپاه|پدافند|IDF|Israel|Gaza|Hezbollah|Hamas|Lebanon|Iran|Syria|terror/i,
+  cu: /\bcuba|cuban|habana|guant[áa]namo|d[íi]az-canel|\bUNE\b|r[ée]gimen|la isla/i,
+  ht: /ha[ïi]ti|port-au-prince|\bPNH\b|viv ansanm|\bgangs?\b|artibonite|\bGSF\b|\bFRG\b|cit[ée] soleil|delmas|carrefour|croix-des-bouquets|p[ée]tion|kenscoff|salvador|bandits/i };
+export const FREMD = { ua: /нігер|нигери|судан|газ[аіи]\b|ізраїл|израил|іран|ем[её]н|єм[еі]н|хусит|гаїт|м'янм|мьянм|австрал|болів|болив|сирі[йяї]|сири[ийя]|ливан|ліван/i, sd: /أوكراني|غزة|لبنان|إيران|سوريا|اليمن/, ye: /أوكراني|السودان|غزة(?!.*حوثي)|أفغانستان/, mm: /ယူကရိန်း|ရုရှား|အီရန်|အစ္စရေး|ဂါဇာ|ကွန်ဂို|ဘရာဇီး|ကျူးဘား|ဗင်နီဇွဲလား|Thailand's|Bangladesh's/, me: /אוקראינ|רוסי[הת]|דרבי|مخدرات|أوكراني|السودان|باكستان|أفغانستان|اوکراین|ونزوئلا/, cu: /netanyahu|ucrania|gaza|sud[áa]n|nigeria/i, ht: /tchad|nig[ée]ria|mali\b|boko|gaza|ukrain|liban|r[ée]publique d[ée]mocratique|congo/i };

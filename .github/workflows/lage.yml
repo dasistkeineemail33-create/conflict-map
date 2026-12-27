@@ -1,0 +1,56 @@
+name: Lage sammeln
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main, probe]
+    paths:
+      - 'werkzeug/**'
+      - '.github/workflows/lage.yml'
+permissions:
+  contents: write
+concurrency: lage
+jobs:
+  lage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      DATEN: ${{ github.workspace }}/d/
+      TMP_L: /tmp/
+      GAZ: /tmp/gaz/gaz.json.gz
+      HF_HOME: /tmp/hf
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Letzten Stand holen
+        run: |
+          mkdir -p d /tmp/gaz /tmp/hf && git fetch -q origin daten && git archive FETCH_HEAD | tar -x -C d || echo "noch kein Stand"
+          date -u +monat=%Y-%m >> "$GITHUB_ENV"
+      - uses: actions/cache@v4
+        with:
+          path: /tmp/gaz
+          key: gaz-${{ env.monat }}-2
+      - uses: actions/cache@v4
+        with:
+          path: /tmp/hf
+          key: modelle-2
+      - name: Hilfsmittel
+        run: |
+          python3 -m pip install -q --break-system-packages ctranslate2 sentencepiece huggingface_hub openpyxl
+          test -s /tmp/gaz/gaz.json.gz || python3 werkzeug/gaz.py /tmp/gaz/gaz.json.gz
+      - name: Zahlen, Gebiete, Warnungen
+        run: python3 werkzeug/zahlen.py
+      - name: Meldungen sammeln
+        run: node werkzeug/lage.mjs sammeln
+      - name: Übersetzen
+        run: python3 werkzeug/mt.py /tmp/mt-ein.json /tmp/mt-aus.json
+      - name: Prüfen und zusammenfassen
+        run: node --max-old-space-size=6000 werkzeug/lage.mjs bauen
+      - name: Speichern
+        run: |
+          cd d && rm -rf .git && git init -q -b daten && git config user.name "Karten-Automat" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Stand $(date -u +'%F %H:%M') UTC"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" daten
