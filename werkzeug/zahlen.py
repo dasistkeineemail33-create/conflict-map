@@ -56,7 +56,7 @@ def strom():
     # Ausgefallene Kraftwerksblöcke laut jüngstem Tagesbericht
     W={'Mariel|M[áa]ximo G[óo]mez':'mariel','Santa Cruz|Guevara':'santacruz','Felton|Lidio':'felton','Nuevitas|10 de Octubre|Diez de Octubre':'nuevitas','Rent[ée]|Antonio Maceo':'rente','Cienfuegos|C[ée]spedes':'cienfuegos','Guiteras|Matanzas':'guiteras'}
     for q in sorted(json.loads(hol('http://www.cubadebate.cu/wp-json/wp/v2/posts?search='+urllib.parse.quote('afectación MW')+'&per_page=12&_fields=date,link,title,content')),key=lambda q:q['date'],reverse=True):
-        x=stripped(q['content']['rendered']); 
+        x=re.sub(r'(?:Unidades )?en aver[íi]as? y (?:en )?mantenimientos?',' ',stripped(q['content']['rendered']),flags=re.I)
         if not re.search(r'aver[íi]a.{0,60}unidad',x) or not re.search('disponibilidad',x): continue
         U={}
         for art,muster in (('aver',r'(?:en )?aver[íi]as?\b[^.]{0,20}((?:[^.]|\.(?=\d))*)'),('wart',r'(?:en )?mantenimientos?\b[^.]{0,20}((?:[^.]|\.(?=\d))*)')):
