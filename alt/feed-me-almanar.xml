@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	>
+<channel>
+	<title>قناة المنار</title>
+	<atom:link href="https://www.almanar.com.lb/rss" rel="self" type="application/rss+xml" />
+	<link>https://www.almanar.com.lb</link>
+	<description></description>
+	<lastBuildDate>Sun, 27 Dec 2026 20:57:56 +0000</lastBuildDate>
+	<language>ar</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	
+<image>
+	<url>https://www.almanar.com.lb/uploads/2025/04/cropped-New_Al-Manar_logo-32x32.png</url>
+	<title>قناة المنار</title>
+	<link>https://www.almanar.com.lb</link>
+	<width>32</width>
+	<height>32</height>
+</image> 
+	<item>
+		<title>ترامب: رحّبتُ باستهداف &#8220;إسرائيل&#8221; لرئيس أركان حزب الله، وكنتُ على علمٍ بالهجوم قبل وقوعه</title>
+		<link>https://www.almanar.com.lb/article/1496037/</link>
+		
+		<dc:creator><![CDATA[محمد علوش]]></dc:creator>
+		<pubDate>Sun, 27 Dec 2026 20:57:52 +0000</pubDate>
+				<category><![CDATA[عاجل]]></category>
+		<guid isPermaLink="false">https://external.almanar.com.lb/?p=1496037</guid>
+					<description><![CDATA[]]></description>
+										<content:encoded><![CDATA[]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>الجيش الإيراني يعلن إسقاط مسيّرة أميركية من طراز «MQM-170» جنوب جزيرة قشم</title>
+		<link>https://www.almanar.com.lb/article/1495917/</link>
+		
+		<dc:creator><![CDATA[أحمد فرحات]]></dc:creator>
+		<pubDate>Sun, 27 Dec 2026 20:34:58 +0000</pubDate>
+				<category><![CDATA[غير مصنف]]></category>
+		<guid isPermaLink="false">https://external.almanar.com.lb/?p=1495917</guid>
+					<description><![CDATA[أعلن الجيش الإيراني إسقاط طائرة مسيّرة أميركية من طراز «MQM-170» بواسطة منظومات الحرب الإلكترونية، جنوب جزيرة قشم في الخليج الفارسي. ونشر الجيش مقطع فيديو يتعلق بالعملية.]]></description>
+										<content:encoded><![CDATA[
+<p>أعلن الجيش الإيراني إسقاط طائرة مسيّرة أميركية من طراز «MQM-170» بواسطة منظومات الحرب الإلكترونية، جنوب جزيرة قشم في الخليج الفارسي. ونشر الجيش مقطع فيديو يتعلق بالعملية.</p>
+		<style>
+			.manar-video-wrapper{
+				position: relative;
+				width: 100%;
+			}
+			.manar-video-wrapper video{
+				display:block;
+				width:100%;
+				height:auto;
+			}
+			.manar-play-btn{
+				position:absolute;
+				left:50%;
+				top:50%;
+				transform:translate(-50%,-50%);
+				width:84px;
+				height:84px;
+				border-radius:999px;
+				border:0;
+				cursor:pointer;
+				display:flex;
+				align-items:center;
+				justify-content:center;
+				background: var(--manar-yellow);
+				backdrop-filter: blur(2px);
+				transition: opacity .15s ease, transform .15s ease;
+				z-index: 2;
+			}
+			.manar-play-btn:hover{
+				transform:translate(-50%,-50%) scale(1.04);
+			}
+			.manar-icon-play{
+				width:0;height:0;
+				border-top:14px solid transparent;
+				border-bottom:14px solid transparent;
+				border-left:22px solid #fff;
+				margin-left:4px;
+			}
+			.manar-video-wrapper.is-playing .manar-play-btn{
+				opacity:0;
+				pointer-events:none;
+			}
+		</style>
+		<script>
+		(function(){
+			// Avoid double-binding if theme/plugin prints shortcodes in weird ways
+			if (window.__manarVideoInit) return;
+			window.__manarVideoInit = true;
+			function getWrapper(el){
+				return el ? el.closest(".manar-video-wrapper") : null;
+			}
+			function getVideoFromWrapper(wrap){
+				return wrap ? wrap.querySelector("video.manar-video") : null;
+			}
+			function setPlayingUI(wrap, isPlaying){
+				if(!wrap) return;
+				wrap.classList.toggle("is-playing", !!isPlaying);
+				var btn = wrap.querySelector(".manar-play-btn");
+				if(btn) btn.setAttribute("aria-pressed", isPlaying ? "true" : "false");
+			}
+			function togglePlay(video){
+				if(!video) return;
+				if(video.paused || video.ended) video.play();
+				else video.pause();
+			}
+			// Event delegation: handles multiple videos + dynamically added ones
+			document.addEventListener("click", function(e){
+				var btn = e.target.closest && e.target.closest(".manar-play-btn");
+				if(btn){
+					var wrap = getWrapper(btn);
+					var video = getVideoFromWrapper(wrap);
+					e.preventDefault();
+					togglePlay(video);
+					return;
+				}
+				var vid = e.target.closest && e.target.closest("video.manar-video");
+				if (vid && !vid.hasAttribute("controls")) {
+					// optional: click video toggles play/pause
+					togglePlay(vid);
+				}
+			});
+			// Keep UI in sync for ALL videos (capture catches events in modern browsers)
+			document.addEventListener("play", function(e){
+				if(e.target && e.target.matches && e.target.matches("video.manar-video")){
+					setPlayingUI(getWrapper(e.target), true);
+				}
+			}, true);
+			document.addEventListener("pause", function(e){
+				if(e.target && e.target.matches && e.target.matches("video.manar-video")){
+					setPlayingUI(getWrapper(e.target), false);
+				}
+			}, true);
+			document.addEventListener("ended", function(e){
+				if(e.target && e.target.matches && e.target.matches("video.manar-video")){
+					setPlayingUI(getWrapper(e.target), false);
+				}
+			}, true);
+			// Initialize current videos (in case some are autoplaying or rendered paused)
+			function initExisting(){
+				document.querySelectorAll(".manar-video-wrapper").forEach(function(wrap){
+					var video = getVideoFromWrapper(wrap);
+					if(!video) return;
+					setPlayingUI(wrap, !(video.paused || video.ended));
+				});
+			}
+			if(document.readyState === "loading"){
+				document.addEventListener("DOMContentLoaded", initExisting);
+			}else{
+				initExisting();
+			}
+		})();
+		</script>
+		
+	<div class="manar-video-wrapper video-wrapper-99757" data-manar-id="99757">
+		<video poster="" class="manar-video" playsinline controls preload="metadata">
+			<source src="https://mnrvids.oss-eu-central-1.aliyuncs.com/2026/December/news/reports/27-75710.mp4.mp4" type="video/mp4">
+			<source src="https://mnrvids.b-cdn.net/2026/December/news/reports/27-75710.mp4.mp4" type="video/mp4">
+		</video>
+		<button type="button" class="manar-play-btn" aria-label="Play video" aria-pressed="false">
+			<span class="manar-icon-play" aria-hidden="true"></span>
+		</button>
+	</div>
+	 
+	
+]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>النائب علي حسن خليل يدعو إلى عدم تجاهل الرسائل السياسية والشعبية للتجمع الأخير</title>
+		<link>https://www.almanar.com.lb/article/1496012/</link>
+		
+		<dc:creator><![CDATA[غدير ضاهر]]></dc:creator>
+		<pubDate>Sun, 27 Dec 2026 20:33:33 +0000</pubDate>
+				<category><![CDATA[لبنان]]></category>
+		<category><![CDATA[التحركات الشعبية]]></category>
+		<category><![CDATA[دفاعا عن الوجود]]></category>
+		<category><![CDATA[علي حسن خليل]]></category>
+		<guid isPermaLink="false">https://external.almanar.com.lb/?p=1496012</guid>
+					<description><![CDATA[لفت المعاون السياسي لرئيس مجلس النواب النائب علي حسن خليل إلى أن المرحلة الراهنة تتطلب التعاطي مع القضايا الوطنية من موقع المسؤولية، وأن التجمع الشعبي الذي شهدته البلاد الأحد الماضي يعبر عن موقف سياسي وشعبي لشريحة واسعة من اللبنانيين، ولا يجوز تجاهل القضايا التي عبّر عنها. كلام خليل جاء خلال احتفال تأبيني أٌقيم في بلدة &#8230;]]></description>
+										<content:encoded><![CDATA[
+<p>لفت المعاون السياسي لرئيس مجلس النواب النائب علي حسن خليل إلى أن المرحلة الراهنة تتطلب التعاطي مع القضايا الوطنية من موقع المسؤولية، وأن التجمع الشعبي الذي شهدته البلاد الأحد الماضي يعبر عن موقف سياسي وشعبي لشريحة واسعة من اللبنانيين، ولا يجوز تجاهل القضايا التي عبّر عنها.</p>
+	<div class="manar-video-wrapper video-wrapper-99752" data-manar-id="99752">
+		<video poster="" class="manar-video" playsinline controls preload="metadata">
+			<source src="https://mnrvids.oss-eu-central-1.aliyuncs.com/2026/December/news/reports/27-علي_خليل.mp4.mp4" type="video/mp4">
+			<source src="https://mnrvids.b-cdn.net/2026/December/news/reports/27-علي_خليل.mp4.mp4" type="video/mp4">
+		</video>
+		<button type="button" class="manar-play-btn" aria-label="Play video" aria-pressed="false">
+			<span class="manar-icon-play" aria-hidden="true"></span>
+		</button>
+	</div>
+	 
+	
+<p><br><br>كلام خليل جاء خلال احتفال تأبيني أٌقيم في بلدة الصرفند لمناسبة مرور ثلاثة أيام على وفاة أحد كوادرها المؤسسين الحاج علي يوسف خليفة ، والمرحومة الحاجة إلهام يونس، بحضور عدد من الشخصيات والفعاليات وأهالي البلدة.</p>
+	<div class="manar-video-wrapper video-wrapper-99747" data-manar-id="99747">
+		<video poster="" class="manar-video" playsinline controls preload="metadata">
+			<source src="https://mnrvids.oss-eu-central-1.aliyuncs.com/2026/December/news/reports/27-خليل3.mp4.mp4" type="video/mp4">
+			<source src="https://mnrvids.b-cdn.net/2026/December/news/reports/27-خليل3.mp4.mp4" type="video/mp4">
+		</video>
+		<button type="button" class="manar-play-btn" aria-label="Play video" aria-pressed="false">
+			<span class="manar-icon-play" aria-hidden="true"></span>
+		</button>
+	</div>
+	 
+	
+]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>المشهد من طريق المطار بعد إغلاقه من قبل المحتجين دفاعا عن الوجود</title>
+		<link>https://www.almanar.com.lb/article/1496002/</link>
+		
+		<dc:creator><![CDATA[غدير ضاهر]]></dc:creator>
+		<pubDate>Sun, 27 Dec 2026 20:29:10 +0000</pubDate>
+				<category><![CDATA[أهم الأخبار]]></category>
+		<category><![CDATA[لبنان]]></category>
+		<category><![CDATA[التحركات الشعبية]]></category>
+		<category><![CDATA[دفاعا عن الوجود]]></category>
+		<category><![CDATA[طريق المطار]]></category>
+		<guid isPermaLink="false">https://external.almanar.com.lb/?p=1496002</guid>
+					<description><![CDATA[]]></description>
+										<content:encoded><![CDATA[
+	<div class="manar-video-wrapper video-wrapper-99742" data-manar-id="99742">
+		<video poster="" class="manar-video" playsinline controls preload="metadata">
+			<source src="https://mnrvids.oss-eu-central-1.aliyuncs.com/2026/December/news/reports/27-المطااار.mp4.mp4" type="video/mp4">
+			<source src="https://mnrvids.b-cdn.net/2026/December/news/reports/27-المطااار.mp4.mp4" type="video/mp4">
+		</video>
+		<button type="button" class="manar-play-btn" aria-label="Play video" aria-pressed="false">
+			<span class="manar-icon-play" aria-hidden="true"></span>
+		</button>
+	</div>
+	 
+	
+]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>التحرك الشعبي دفاعاً عن الوجود: محتجون يغلقون الشارع قرب السراي الحكومي</title>
+		<link>https://www.almanar.com.lb/article/1495982/</link>
+		
+		<dc:creator><![CDATA[غدير ضاهر]]></dc:creator>
+		<pubDate>Sun, 27 Dec 2026 20:26:42 +0000</pubDate>
+				<category><![CDATA[أهم الأخبار]]></category>
+		<category><![CDATA[لبنان]]></category>
+		<category><![CDATA[السراي الحكومي]]></category>
+		<category><![CDATA[تحركات شعبية]]></category>
+		<category><![CDATA[دفاعا عن الوجود]]></category>
+		<guid isPermaLink="false">https://external.almanar.com.lb/?p=1495982</guid>
+					<description><![CDATA[]]></description>
+										<content:encoded><![CDATA[
+	<div class="manar-video-wrapper video-wrapper-99732" data-manar-id="99732">
+		<video poster="" class="manar-video" playsinline controls preload="metadata">
+			<source src="https://mnrvids.oss-eu-central-1.aliyuncs.com/2026/December/news/reports/27-111.mp4.mp4" type="video/mp4">
+			<source src="https://mnrvids.b-cdn.net/2026/December/news/reports/27-111.mp4.mp4" type="video/mp4">
+		</video>
+		<button type="button" class="manar-play-btn" aria-label="Play video" aria-pressed="false">
+			<span class="manar-icon-play" aria-hidden="true"></span>
+		</button>
+	</div>
+	 
+	
+	<div class="manar-video-wrapper video-wrapper-99737" data-manar-id="99737">
+		<video poster="" class="manar-video" playsinline controls preload="metadata">
+			<source src="https://mnrvids.oss-eu-central-1.aliyuncs.com/2026/December/news/reports/27-222.mp4.mp4" type="video/mp4">
+			<source src="https://mnrvids.b-cdn.net/2026/December/news/reports/27-222.mp4.mp4" type="video/mp4">
+		</video>
+		<button type="button" class="manar-play-btn" aria-label="Play video" aria-pressed="false">
+			<span class="manar-icon-play" aria-hidden="true"></span>
+		</button>
+	</div>
+	 
+	
+]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>وزير الخارجية السوداني: استدعينا سفيرنا لدى إثيوبيا للتشاور</title>
+		<link>https://www.almanar.com.lb/article/1495987/</link>
+		
+		<dc:creator><![CDATA[محمد علوش]]></dc:creator>
+		<pubDate>Sun, 27 Dec 2026 20:24:18 +0000</pubDate>
+				<category><![CDATA[عاجل]]></category>
+		<guid isPermaLink="false">https://external.almanar.com.lb/?p=1495987</guid>
+					<description><![CDATA[]]></description>
+										<content:encoded><![CDATA[]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>وزارة التربية الفلسطينية في غزة: استشهاد طفلة وهي الضحية السابعة خلال أيام برصاص قناص في جيش الاحتلال</title>
+		<link>https://www.almanar.com.lb/article/1495972/</link>
+		
+		<dc:creator><![CDATA[محمد علوش]]></dc:creator>
+		<pubDate>Sun, 27 Dec 2026 20:20:49 +0000</pubDate>
+				<category><![CDATA[عاجل]]></category>
+		<guid isPermaLink="false">https://external.almanar.com.lb/?p=1495972</guid>
+					<description><![CDATA[]]></description>
+										<content:encoded><![CDATA[]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>المكتب السياسي لأنصار الله يتقدم بأحر التعازي لحزب الله والشيخ نعيم قاسم في استشهاد القائد الكبير محمد علي شرف «الحاج أبو عيسى»</title>
+		<link>https://www.almanar.com.lb/article/1495962/</link>
+		
+		<dc:creator><![CDATA[محمد علوش]]></dc:creator>
+		<pubDate>Sun, 27 Dec 2026 20:18:43 +0000</pubDate>
+				<category><![CDATA[عاجل]]></category>
+		<guid isPermaLink="false">https://external.almanar.com.lb/?p=1495962</guid>
+					<description><![CDATA[]]></description>
+										<content:encoded><![CDATA[]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>تقرير سري يكشف إخفاقات الجيش الأميركي خلال الحرب على إيران: غير مستعد لمواجهة الصين</title>
+		<link>https://www.almanar.com.lb/article/1495952/</link>
+		
+		<dc:creator><![CDATA[محمد علوش]]></dc:creator>
+		<pubDate>Sun, 27 Dec 2026 20:17:29 +0000</pubDate>
+				<category><![CDATA[عربي وإقليمي]]></category>
+		<category><![CDATA[إخفاقات الجيش الأميركي خلال الحرب على إيران]]></category>
+		<guid isPermaLink="false">https://external.almanar.com.lb/?p=1495952</guid>
+					<description><![CDATA[بحسب تقرير نشرته صحيفة «نيويورك تايمز»، واستعرضته صحيفة يديعوت أحرونوت: &#8211; استنزاف الذخائر: استخدم سلاح الجو الأميركي خلال أقل من ستة أسابيع ضعف كمية الذخائر التي كانت القيادة المركزية الأميركية تتوقع استخدامها. &#8211; سنوات لإعادة بناء المخزون: قد تحتاج الولايات المتحدة إلى ما بين 5 و10 سنوات لإعادة مخزونها من الأسلحة الهجومية إلى المستوى المطلوب &#8230;]]></description>
+										<content:encoded><![CDATA[
+<p></p>
+<p>بحسب تقرير نشرته صحيفة «نيويورك تايمز»، واستعرضته صحيفة يديعوت أحرونوت:</p>
+<p>&#8211; استنزاف الذخائر: استخدم سلاح الجو الأميركي خلال أقل من ستة أسابيع ضعف كمية الذخائر التي كانت القيادة المركزية الأميركية تتوقع استخدامها.</p>
+<p>&#8211; سنوات لإعادة بناء المخزون: قد تحتاج الولايات المتحدة إلى ما بين 5 و10 سنوات لإعادة مخزونها من الأسلحة الهجومية إلى المستوى المطلوب لخوض حرب محتملة مع الصين.</p>
+<p>&#8211; سرعة إعادة تأهيل المواقع الإيرانية: تمكنت إيران من إعادة تشغيل قواعد ومنشآت صاروخية تعرضت للقصف، قبل أن ينتهي الأميركيون من تقييم حجم الأضرار.</p>
+<p>&#8211; صمود الدفاعات الإيرانية: تبيّن أن منظومات الدفاع الجوي الإيرانية أكثر قدرة على الصمود مما توقعه الأميركيون، ما أجبرهم على استخدام ذخائر بعيدة المدى وأكثر كلفة.</p>
+<p>&#8211; إخفاقات استخباراتية وعملياتية: واجه سلاح الجو الأميركي صعوبات في تحديد الأهداف ومهاجمتها بالسرعة المطلوبة، إضافة إلى نقص الكوادر المتخصصة في تحليل الأهداف وتخطيط العمليات.</p>
+<p>&#8211; انهيار الاتصالات: نجحت إيران في تعطيل أنظمة البريد الإلكتروني والاتصالات الهاتفية الآمنة للجيش الأميركي، ما دفع ضباطاً أميركيين إلى استخدام تطبيق «سيغنال» ومنصات مراسلة عسكرية لنقل المعلومات العملياتية.</p>
+<p>&#8211; حادثة إسقاط الطائرات الأميركية: ساهمت مشكلات الاتصالات والتنسيق مع الحلفاء العرب في حادثة إسقاط القوات الكويتية ثلاث طائرات مقاتلة أميركية عن طريق الخطأ.</p>
+<p>&#8211; تدخل قيادات إضافية: اضطر رئيس هيئة الأركان الأميركية المشتركة إلى نقل جنرال وفريق من الضباط من كوريا الجنوبية إلى القيادة المركزية للمساعدة في تحسين التخطيط واختيار الأهداف.</p>
+<p>&#8211; تغيير أهداف الحرب: كانت الخطط الأميركية الأولية تقتصر على عملية محدودة لدعم الاحتجاجات داخل إيران، لكنها توسعت لاحقاً لتشمل استهداف آلاف المواقع، وسط ضغط وتشجيع من بنيامين نتنياهو.</p>
+<p>&#8211; انتقادات للإدارة العسكرية: أشار التقرير إلى أن التدخل المفرط من القيادة العليا في إدارة العمليات ساهم في تفاقم بعض المشكلات.</p>
+<p>&#8211; الفجوة بين التصريحات والواقع: رغم وصف وزير الدفاع بيت هيغسيث الحرب بأنها نجاح عسكري ساحق، كشف التقرير عن ثغرات كبيرة في الجاهزية والتخطيط والإمداد.</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>المكتب السياسي لأنصار الله يتقدم بأحر التعازي لحزب الله والشيخ نعيم قاسم في استشهاد القائد الكبير محمد علي شرف «الحاج أبو عيسى»</title>
+		<link>https://www.almanar.com.lb/article/1495942/</link>
+		
+		<dc:creator><![CDATA[محمد علوش]]></dc:creator>
+		<pubDate>Sun, 27 Dec 2026 20:15:45 +0000</pubDate>
+				<category><![CDATA[عربي وإقليمي]]></category>
+		<category><![CDATA[المكتب السياسي لأنصار الله]]></category>
+		<guid isPermaLink="false">https://external.almanar.com.lb/?p=1495942</guid>
+					<description><![CDATA[بسم الله الرحمن الرحيمقال الله تعالى: ﴿مِّنَ الْمُؤْمِنِينَ رِجَالٌ صَدَقُوا مَا عَاهَدُوا اللَّهَ عَلَيْهِ فَمِنْهُم مَّن قَضَىٰ نَحْبَهُ وَمِنْهُم مَّن يَنتَظِرُ وَمَا بَدَّلُوا تَبْدِيلًا﴾صدق الله العظيم ببالغ الحزن والأسى، وبقلوب يملؤها الاعتزاز والفخر بمواقف العطاء والتضحية، نتقدم بأحر التعازي وأصدق المواساة إلى الإخوة في حزب الله، وفي مقدمتهم سماحة الشيخ نعيم قاسم، الأمين العام لحزب &#8230;]]></description>
+										<content:encoded><![CDATA[
+<p></p>
+<p>بسم الله الرحمن الرحيم<br>قال الله تعالى: ﴿مِّنَ الْمُؤْمِنِينَ رِجَالٌ صَدَقُوا مَا عَاهَدُوا اللَّهَ عَلَيْهِ فَمِنْهُم مَّن قَضَىٰ نَحْبَهُ وَمِنْهُم مَّن يَنتَظِرُ وَمَا بَدَّلُوا تَبْدِيلًا﴾<br>صدق الله العظيم</p>
+<p>ببالغ الحزن والأسى، وبقلوب يملؤها الاعتزاز والفخر بمواقف العطاء والتضحية، نتقدم بأحر التعازي وأصدق المواساة إلى الإخوة في حزب الله، وفي مقدمتهم سماحة الشيخ نعيم قاسم، الأمين العام لحزب الله، وإلى كافة قيادات وأعضاء حزب الله وجمهور المقاومة الإسلامية والشعب اللبناني، في استشهاد القائد الجهادي الكبير محمد علي شرف «الحاج أبو عيسى»، الذي ارتقى شهيداً في سبيل الله، دفاعاً عن لبنان وشعبه، إثر غارة نفذها العدو الإسرائيلي.<br>إن هذه الجريمة تمثل انتهاكاً صارخاً للسيادة اللبنانية واعتداءً على الشعب اللبناني، كما تأتي في سياق سلسلة متواصلة من الخروقات والانتهاكات لاتفاق وقف إطلاق النار، في تحدٍ واضح لكل الجهود الرامية إلى تثبيت التهدئة.<br>إننا على ثقة بأن هذه التضحيات، مهما عظمت، لن تنال من عزيمة المقاومة وصلابتها، ولن تكسر إرادة شعبها، بل ستظل شاهداً على حجم ما يقدمه رجالها من تضحيات في سبيل الكرامة والسيادة والحرية، وعلى عمق العلاقة التي تربط المقاومة بحاضنتها الشعبية.<br>لقد مثّل الشهيد القائد أبو عيسى نموذجاً للوفاء والإخلاص والثبات، وترك بصمات واضحة في مسيرته الجهادية، وأسهم بدور بارز في مسيرة المقاومة ومعاركها، وفي مقدمتها معركتا «أولي البأس» و«العصف المأكول»، حتى ختم مسيرته بالارتقاء شهيداً في سبيل الله، تاركاً إرثاً عظيماً من العطاء والوفاء والإنجازات.<br>وإننا إذ نعزي أنفسنا والإخوة في حزب الله بهذا المصاب، فإننا نؤكد مجددا وقوفنا إلى جانب لبنان ومقاومته وشعبه ضد العدو الصهيوني وجرائمه المتكررة ونسأل الله أن يحفظ لبنان ومقاومته وشعبه من كل سوء.</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+	</channel>
+</rss>

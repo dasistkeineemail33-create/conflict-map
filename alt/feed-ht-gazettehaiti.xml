@@ -1,0 +1,909 @@
+
+
+<!-- THEME DEBUG -->
+<!-- THEME HOOK: 'views_view_rss' -->
+<!-- BEGIN OUTPUT from 'core/themes/classy/templates/views/views-view-rss.html.twig' -->
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xml:base="https://www.gazettehaiti.com/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:og="http://ogp.me/ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:schema="http://schema.org/" xmlns:sioc="http://rdfs.org/sioc/ns#" xmlns:sioct="http://rdfs.org/sioc/types#" xmlns:skos="http://www.w3.org/2004/02/skos/core#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+  <channel>
+    <title>Gazette Haiti - Nous sommes la Primeur</title>
+    <link>https://www.gazettehaiti.com/</link>
+    <description></description>
+    <language>en</language>
+    
+    
+
+<!-- THEME DEBUG -->
+<!-- THEME HOOK: 'views_view_row_rss' -->
+<!-- BEGIN OUTPUT from 'core/themes/classy/templates/views/views-view-row-rss.html.twig' -->
+<item>
+  <title>Jovenel Moise ne pourra pas mettre les pieds aux Gonaïves le 1er janvier, l’Alternative Consensuelle annonce les couleurs.</title>
+  <link>https://www.gazettehaiti.com/node/869</link>
+  <description>
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;field&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   * field--node--title--article.html.twig
+   x field--node--title.html.twig
+   * field--node--article.html.twig
+   * field--title.html.twig
+   * field--string.html.twig
+   * field.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/field/field--node--title.html.twig&#039; --&gt;
+&lt;span property=&quot;schema:name&quot; class=&quot;field field--name-title field--type-string field--label-hidden&quot;&gt;Jovenel Moise ne pourra pas mettre les pieds aux Gonaïves le 1er janvier, l’Alternative Consensuelle annonce les couleurs.&lt;/span&gt;
+
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/field/field--node--title.html.twig&#039; --&gt;
+
+
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;field&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   * field--node--uid--article.html.twig
+   x field--node--uid.html.twig
+   * field--node--article.html.twig
+   * field--uid.html.twig
+   * field--entity-reference.html.twig
+   * field.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/field/field--node--uid.html.twig&#039; --&gt;
+&lt;span rel=&quot;schema:author&quot; class=&quot;field field--name-uid field--type-entity-reference field--label-hidden&quot;&gt;
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;username&#039; --&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/user/username.html.twig&#039; --&gt;
+&lt;span lang=&quot;&quot; about=&quot;/user/8&quot; typeof=&quot;schema:Person&quot; property=&quot;schema:name&quot; datatype=&quot;&quot;&gt;gazettehaiti&lt;/span&gt;
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/user/username.html.twig&#039; --&gt;
+
+&lt;/span&gt;
+
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/field/field--node--uid.html.twig&#039; --&gt;
+
+
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;field&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   * field--node--created--article.html.twig
+   x field--node--created.html.twig
+   * field--node--article.html.twig
+   * field--created.html.twig
+   * field--created.html.twig
+   * field.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;themes/gazeta/templates/field--node--created.html.twig&#039; --&gt;
+&lt;span property=&quot;schema:dateCreated&quot; content=&quot;2019-12-28T01:20:14+00:00&quot; class=&quot;field field--name-created field--type-created field--label-hidden&quot;&gt;Fri, 12/27/2019 - 20:20&lt;/span&gt;
+
+&lt;!-- END OUTPUT from &#039;themes/gazeta/templates/field--node--created.html.twig&#039; --&gt;
+
+
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;links__node&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   x links--node.html.twig
+   x links--node.html.twig
+   * links.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/content/links--node.html.twig&#039; --&gt;
+
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/content/links--node.html.twig&#039; --&gt;
+
+</description>
+  <pubDate>Sat, 28 Dec 2019 01:20:14 +0000</pubDate>
+    <dc:creator>gazettehaiti</dc:creator>
+    <guid isPermaLink="false">869 at https://www.gazettehaiti.com</guid>
+    <comments>https://www.gazettehaiti.com/node/869#comments</comments>
+    </item>
+
+<!-- END OUTPUT from 'core/themes/classy/templates/views/views-view-row-rss.html.twig' -->
+
+
+
+<!-- THEME DEBUG -->
+<!-- THEME HOOK: 'views_view_row_rss' -->
+<!-- BEGIN OUTPUT from 'core/themes/classy/templates/views/views-view-row-rss.html.twig' -->
+<item>
+  <title>Joseph Lambert, Eric Jean Baptiste et des représentants de l&#039;Accord Kinam ont rencontré Jovenel Moise</title>
+  <link>https://www.gazettehaiti.com/node/868</link>
+  <description>
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;field&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   * field--node--title--article.html.twig
+   x field--node--title.html.twig
+   * field--node--article.html.twig
+   * field--title.html.twig
+   * field--string.html.twig
+   * field.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/field/field--node--title.html.twig&#039; --&gt;
+&lt;span property=&quot;schema:name&quot; class=&quot;field field--name-title field--type-string field--label-hidden&quot;&gt;Joseph Lambert, Eric Jean Baptiste et des représentants de l&amp;#039;Accord Kinam ont rencontré Jovenel Moise&lt;/span&gt;
+
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/field/field--node--title.html.twig&#039; --&gt;
+
+
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;field&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   * field--node--uid--article.html.twig
+   x field--node--uid.html.twig
+   * field--node--article.html.twig
+   * field--uid.html.twig
+   * field--entity-reference.html.twig
+   * field.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/field/field--node--uid.html.twig&#039; --&gt;
+&lt;span rel=&quot;schema:author&quot; class=&quot;field field--name-uid field--type-entity-reference field--label-hidden&quot;&gt;
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;username&#039; --&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/user/username.html.twig&#039; --&gt;
+&lt;span lang=&quot;&quot; about=&quot;/user/8&quot; typeof=&quot;schema:Person&quot; property=&quot;schema:name&quot; datatype=&quot;&quot;&gt;gazettehaiti&lt;/span&gt;
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/user/username.html.twig&#039; --&gt;
+
+&lt;/span&gt;
+
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/field/field--node--uid.html.twig&#039; --&gt;
+
+
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;field&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   * field--node--created--article.html.twig
+   x field--node--created.html.twig
+   * field--node--article.html.twig
+   * field--created.html.twig
+   * field--created.html.twig
+   * field.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;themes/gazeta/templates/field--node--created.html.twig&#039; --&gt;
+&lt;span property=&quot;schema:dateCreated&quot; content=&quot;2019-12-27T16:33:32+00:00&quot; class=&quot;field field--name-created field--type-created field--label-hidden&quot;&gt;Fri, 12/27/2019 - 11:33&lt;/span&gt;
+
+&lt;!-- END OUTPUT from &#039;themes/gazeta/templates/field--node--created.html.twig&#039; --&gt;
+
+
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;links__node&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   x links--node.html.twig
+   x links--node.html.twig
+   * links.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/content/links--node.html.twig&#039; --&gt;
+
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/content/links--node.html.twig&#039; --&gt;
+
+</description>
+  <pubDate>Fri, 27 Dec 2019 16:33:32 +0000</pubDate>
+    <dc:creator>gazettehaiti</dc:creator>
+    <guid isPermaLink="false">868 at https://www.gazettehaiti.com</guid>
+    <comments>https://www.gazettehaiti.com/node/868#comments</comments>
+    </item>
+
+<!-- END OUTPUT from 'core/themes/classy/templates/views/views-view-row-rss.html.twig' -->
+
+
+
+<!-- THEME DEBUG -->
+<!-- THEME HOOK: 'views_view_row_rss' -->
+<!-- BEGIN OUTPUT from 'core/themes/classy/templates/views/views-view-row-rss.html.twig' -->
+<item>
+  <title>Kémi Seba, condamné à deux mois de prison </title>
+  <link>https://www.gazettehaiti.com/node/867</link>
+  <description>
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;field&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   * field--node--title--article.html.twig
+   x field--node--title.html.twig
+   * field--node--article.html.twig
+   * field--title.html.twig
+   * field--string.html.twig
+   * field.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/field/field--node--title.html.twig&#039; --&gt;
+&lt;span property=&quot;schema:name&quot; class=&quot;field field--name-title field--type-string field--label-hidden&quot;&gt;Kémi Seba, condamné à deux mois de prison &lt;/span&gt;
+
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/field/field--node--title.html.twig&#039; --&gt;
+
+
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;field&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   * field--node--uid--article.html.twig
+   x field--node--uid.html.twig
+   * field--node--article.html.twig
+   * field--uid.html.twig
+   * field--entity-reference.html.twig
+   * field.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/field/field--node--uid.html.twig&#039; --&gt;
+&lt;span rel=&quot;schema:author&quot; class=&quot;field field--name-uid field--type-entity-reference field--label-hidden&quot;&gt;
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;username&#039; --&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/user/username.html.twig&#039; --&gt;
+&lt;span lang=&quot;&quot; about=&quot;/user/8&quot; typeof=&quot;schema:Person&quot; property=&quot;schema:name&quot; datatype=&quot;&quot;&gt;gazettehaiti&lt;/span&gt;
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/user/username.html.twig&#039; --&gt;
+
+&lt;/span&gt;
+
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/field/field--node--uid.html.twig&#039; --&gt;
+
+
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;field&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   * field--node--created--article.html.twig
+   x field--node--created.html.twig
+   * field--node--article.html.twig
+   * field--created.html.twig
+   * field--created.html.twig
+   * field.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;themes/gazeta/templates/field--node--created.html.twig&#039; --&gt;
+&lt;span property=&quot;schema:dateCreated&quot; content=&quot;2019-12-27T16:00:30+00:00&quot; class=&quot;field field--name-created field--type-created field--label-hidden&quot;&gt;Fri, 12/27/2019 - 11:00&lt;/span&gt;
+
+&lt;!-- END OUTPUT from &#039;themes/gazeta/templates/field--node--created.html.twig&#039; --&gt;
+
+
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;links__node&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   x links--node.html.twig
+   x links--node.html.twig
+   * links.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/content/links--node.html.twig&#039; --&gt;
+
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/content/links--node.html.twig&#039; --&gt;
+
+</description>
+  <pubDate>Fri, 27 Dec 2019 16:00:30 +0000</pubDate>
+    <dc:creator>gazettehaiti</dc:creator>
+    <guid isPermaLink="false">867 at https://www.gazettehaiti.com</guid>
+    <comments>https://www.gazettehaiti.com/node/867#comments</comments>
+    </item>
+
+<!-- END OUTPUT from 'core/themes/classy/templates/views/views-view-row-rss.html.twig' -->
+
+
+
+<!-- THEME DEBUG -->
+<!-- THEME HOOK: 'views_view_row_rss' -->
+<!-- BEGIN OUTPUT from 'core/themes/classy/templates/views/views-view-row-rss.html.twig' -->
+<item>
+  <title>Les signataires de l&#039;Accord Marriot déclinent à nouveau l&#039;invitation de Jovenel Moise</title>
+  <link>https://www.gazettehaiti.com/node/866</link>
+  <description>
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;field&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   * field--node--title--article.html.twig
+   x field--node--title.html.twig
+   * field--node--article.html.twig
+   * field--title.html.twig
+   * field--string.html.twig
+   * field.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/field/field--node--title.html.twig&#039; --&gt;
+&lt;span property=&quot;schema:name&quot; class=&quot;field field--name-title field--type-string field--label-hidden&quot;&gt;Les signataires de l&amp;#039;Accord Marriot déclinent à nouveau l&amp;#039;invitation de Jovenel Moise&lt;/span&gt;
+
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/field/field--node--title.html.twig&#039; --&gt;
+
+
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;field&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   * field--node--uid--article.html.twig
+   x field--node--uid.html.twig
+   * field--node--article.html.twig
+   * field--uid.html.twig
+   * field--entity-reference.html.twig
+   * field.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/field/field--node--uid.html.twig&#039; --&gt;
+&lt;span rel=&quot;schema:author&quot; class=&quot;field field--name-uid field--type-entity-reference field--label-hidden&quot;&gt;
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;username&#039; --&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/user/username.html.twig&#039; --&gt;
+&lt;span lang=&quot;&quot; about=&quot;/user/8&quot; typeof=&quot;schema:Person&quot; property=&quot;schema:name&quot; datatype=&quot;&quot;&gt;gazettehaiti&lt;/span&gt;
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/user/username.html.twig&#039; --&gt;
+
+&lt;/span&gt;
+
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/field/field--node--uid.html.twig&#039; --&gt;
+
+
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;field&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   * field--node--created--article.html.twig
+   x field--node--created.html.twig
+   * field--node--article.html.twig
+   * field--created.html.twig
+   * field--created.html.twig
+   * field.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;themes/gazeta/templates/field--node--created.html.twig&#039; --&gt;
+&lt;span property=&quot;schema:dateCreated&quot; content=&quot;2019-12-27T00:17:29+00:00&quot; class=&quot;field field--name-created field--type-created field--label-hidden&quot;&gt;Thu, 12/26/2019 - 19:17&lt;/span&gt;
+
+&lt;!-- END OUTPUT from &#039;themes/gazeta/templates/field--node--created.html.twig&#039; --&gt;
+
+
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;links__node&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   x links--node.html.twig
+   x links--node.html.twig
+   * links.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/content/links--node.html.twig&#039; --&gt;
+
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/content/links--node.html.twig&#039; --&gt;
+
+</description>
+  <pubDate>Fri, 27 Dec 2019 00:17:29 +0000</pubDate>
+    <dc:creator>gazettehaiti</dc:creator>
+    <guid isPermaLink="false">866 at https://www.gazettehaiti.com</guid>
+    <comments>https://www.gazettehaiti.com/node/866#comments</comments>
+    </item>
+
+<!-- END OUTPUT from 'core/themes/classy/templates/views/views-view-row-rss.html.twig' -->
+
+
+
+<!-- THEME DEBUG -->
+<!-- THEME HOOK: 'views_view_row_rss' -->
+<!-- BEGIN OUTPUT from 'core/themes/classy/templates/views/views-view-row-rss.html.twig' -->
+<item>
+  <title>Les partis politiques invités de nouveau à rencontrer Jovenel Moise</title>
+  <link>https://www.gazettehaiti.com/node/865</link>
+  <description>
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;field&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   * field--node--title--article.html.twig
+   x field--node--title.html.twig
+   * field--node--article.html.twig
+   * field--title.html.twig
+   * field--string.html.twig
+   * field.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/field/field--node--title.html.twig&#039; --&gt;
+&lt;span property=&quot;schema:name&quot; class=&quot;field field--name-title field--type-string field--label-hidden&quot;&gt;Les partis politiques invités de nouveau à rencontrer Jovenel Moise&lt;/span&gt;
+
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/field/field--node--title.html.twig&#039; --&gt;
+
+
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;field&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   * field--node--uid--article.html.twig
+   x field--node--uid.html.twig
+   * field--node--article.html.twig
+   * field--uid.html.twig
+   * field--entity-reference.html.twig
+   * field.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/field/field--node--uid.html.twig&#039; --&gt;
+&lt;span rel=&quot;schema:author&quot; class=&quot;field field--name-uid field--type-entity-reference field--label-hidden&quot;&gt;
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;username&#039; --&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/user/username.html.twig&#039; --&gt;
+&lt;span lang=&quot;&quot; about=&quot;/user/8&quot; typeof=&quot;schema:Person&quot; property=&quot;schema:name&quot; datatype=&quot;&quot;&gt;gazettehaiti&lt;/span&gt;
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/user/username.html.twig&#039; --&gt;
+
+&lt;/span&gt;
+
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/field/field--node--uid.html.twig&#039; --&gt;
+
+
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;field&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   * field--node--created--article.html.twig
+   x field--node--created.html.twig
+   * field--node--article.html.twig
+   * field--created.html.twig
+   * field--created.html.twig
+   * field.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;themes/gazeta/templates/field--node--created.html.twig&#039; --&gt;
+&lt;span property=&quot;schema:dateCreated&quot; content=&quot;2019-12-26T17:20:34+00:00&quot; class=&quot;field field--name-created field--type-created field--label-hidden&quot;&gt;Thu, 12/26/2019 - 12:20&lt;/span&gt;
+
+&lt;!-- END OUTPUT from &#039;themes/gazeta/templates/field--node--created.html.twig&#039; --&gt;
+
+
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;links__node&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   x links--node.html.twig
+   x links--node.html.twig
+   * links.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/content/links--node.html.twig&#039; --&gt;
+
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/content/links--node.html.twig&#039; --&gt;
+
+</description>
+  <pubDate>Thu, 26 Dec 2019 17:20:34 +0000</pubDate>
+    <dc:creator>gazettehaiti</dc:creator>
+    <guid isPermaLink="false">865 at https://www.gazettehaiti.com</guid>
+    <comments>https://www.gazettehaiti.com/node/865#comments</comments>
+    </item>
+
+<!-- END OUTPUT from 'core/themes/classy/templates/views/views-view-row-rss.html.twig' -->
+
+
+
+<!-- THEME DEBUG -->
+<!-- THEME HOOK: 'views_view_row_rss' -->
+<!-- BEGIN OUTPUT from 'core/themes/classy/templates/views/views-view-row-rss.html.twig' -->
+<item>
+  <title>Trump «honoré» d’avoir joué dans «Maman, j’ai encore raté l’avion !»</title>
+  <link>https://www.gazettehaiti.com/node/864</link>
+  <description>
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;field&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   * field--node--title--article.html.twig
+   x field--node--title.html.twig
+   * field--node--article.html.twig
+   * field--title.html.twig
+   * field--string.html.twig
+   * field.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/field/field--node--title.html.twig&#039; --&gt;
+&lt;span property=&quot;schema:name&quot; class=&quot;field field--name-title field--type-string field--label-hidden&quot;&gt;Trump «honoré» d’avoir joué dans «Maman, j’ai encore raté l’avion !»&lt;/span&gt;
+
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/field/field--node--title.html.twig&#039; --&gt;
+
+
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;field&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   * field--node--uid--article.html.twig
+   x field--node--uid.html.twig
+   * field--node--article.html.twig
+   * field--uid.html.twig
+   * field--entity-reference.html.twig
+   * field.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/field/field--node--uid.html.twig&#039; --&gt;
+&lt;span rel=&quot;schema:author&quot; class=&quot;field field--name-uid field--type-entity-reference field--label-hidden&quot;&gt;
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;username&#039; --&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/user/username.html.twig&#039; --&gt;
+&lt;span lang=&quot;&quot; about=&quot;/user/8&quot; typeof=&quot;schema:Person&quot; property=&quot;schema:name&quot; datatype=&quot;&quot;&gt;gazettehaiti&lt;/span&gt;
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/user/username.html.twig&#039; --&gt;
+
+&lt;/span&gt;
+
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/field/field--node--uid.html.twig&#039; --&gt;
+
+
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;field&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   * field--node--created--article.html.twig
+   x field--node--created.html.twig
+   * field--node--article.html.twig
+   * field--created.html.twig
+   * field--created.html.twig
+   * field.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;themes/gazeta/templates/field--node--created.html.twig&#039; --&gt;
+&lt;span property=&quot;schema:dateCreated&quot; content=&quot;2019-12-26T00:54:56+00:00&quot; class=&quot;field field--name-created field--type-created field--label-hidden&quot;&gt;Wed, 12/25/2019 - 19:54&lt;/span&gt;
+
+&lt;!-- END OUTPUT from &#039;themes/gazeta/templates/field--node--created.html.twig&#039; --&gt;
+
+
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;links__node&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   x links--node.html.twig
+   x links--node.html.twig
+   * links.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/content/links--node.html.twig&#039; --&gt;
+
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/content/links--node.html.twig&#039; --&gt;
+
+</description>
+  <pubDate>Thu, 26 Dec 2019 00:54:56 +0000</pubDate>
+    <dc:creator>gazettehaiti</dc:creator>
+    <guid isPermaLink="false">864 at https://www.gazettehaiti.com</guid>
+    <comments>https://www.gazettehaiti.com/node/864#comments</comments>
+    </item>
+
+<!-- END OUTPUT from 'core/themes/classy/templates/views/views-view-row-rss.html.twig' -->
+
+
+
+<!-- THEME DEBUG -->
+<!-- THEME HOOK: 'views_view_row_rss' -->
+<!-- BEGIN OUTPUT from 'core/themes/classy/templates/views/views-view-row-rss.html.twig' -->
+<item>
+  <title>Etats-Unis : après avoir braqué une banque dans le Colorado, il distribue les billets volés aux passants en criant &quot;Joyeux Noël&quot;</title>
+  <link>https://www.gazettehaiti.com/node/863</link>
+  <description>
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;field&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   * field--node--title--article.html.twig
+   x field--node--title.html.twig
+   * field--node--article.html.twig
+   * field--title.html.twig
+   * field--string.html.twig
+   * field.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/field/field--node--title.html.twig&#039; --&gt;
+&lt;span property=&quot;schema:name&quot; class=&quot;field field--name-title field--type-string field--label-hidden&quot;&gt;Etats-Unis : après avoir braqué une banque dans le Colorado, il distribue les billets volés aux passants en criant &amp;quot;Joyeux Noël&amp;quot;&lt;/span&gt;
+
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/field/field--node--title.html.twig&#039; --&gt;
+
+
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;field&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   * field--node--uid--article.html.twig
+   x field--node--uid.html.twig
+   * field--node--article.html.twig
+   * field--uid.html.twig
+   * field--entity-reference.html.twig
+   * field.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/field/field--node--uid.html.twig&#039; --&gt;
+&lt;span rel=&quot;schema:author&quot; class=&quot;field field--name-uid field--type-entity-reference field--label-hidden&quot;&gt;
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;username&#039; --&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/user/username.html.twig&#039; --&gt;
+&lt;span lang=&quot;&quot; about=&quot;/user/8&quot; typeof=&quot;schema:Person&quot; property=&quot;schema:name&quot; datatype=&quot;&quot;&gt;gazettehaiti&lt;/span&gt;
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/user/username.html.twig&#039; --&gt;
+
+&lt;/span&gt;
+
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/field/field--node--uid.html.twig&#039; --&gt;
+
+
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;field&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   * field--node--created--article.html.twig
+   x field--node--created.html.twig
+   * field--node--article.html.twig
+   * field--created.html.twig
+   * field--created.html.twig
+   * field.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;themes/gazeta/templates/field--node--created.html.twig&#039; --&gt;
+&lt;span property=&quot;schema:dateCreated&quot; content=&quot;2019-12-26T00:43:18+00:00&quot; class=&quot;field field--name-created field--type-created field--label-hidden&quot;&gt;Wed, 12/25/2019 - 19:43&lt;/span&gt;
+
+&lt;!-- END OUTPUT from &#039;themes/gazeta/templates/field--node--created.html.twig&#039; --&gt;
+
+
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;links__node&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   x links--node.html.twig
+   x links--node.html.twig
+   * links.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/content/links--node.html.twig&#039; --&gt;
+
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/content/links--node.html.twig&#039; --&gt;
+
+</description>
+  <pubDate>Thu, 26 Dec 2019 00:43:18 +0000</pubDate>
+    <dc:creator>gazettehaiti</dc:creator>
+    <guid isPermaLink="false">863 at https://www.gazettehaiti.com</guid>
+    <comments>https://www.gazettehaiti.com/node/863#comments</comments>
+    </item>
+
+<!-- END OUTPUT from 'core/themes/classy/templates/views/views-view-row-rss.html.twig' -->
+
+
+
+<!-- THEME DEBUG -->
+<!-- THEME HOOK: 'views_view_row_rss' -->
+<!-- BEGIN OUTPUT from 'core/themes/classy/templates/views/views-view-row-rss.html.twig' -->
+<item>
+  <title>Jovenel Moise s&#039;engage à poursuivre la lutte pour l&#039;émancipation des masses en 2020</title>
+  <link>https://www.gazettehaiti.com/node/862</link>
+  <description>
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;field&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   * field--node--title--article.html.twig
+   x field--node--title.html.twig
+   * field--node--article.html.twig
+   * field--title.html.twig
+   * field--string.html.twig
+   * field.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/field/field--node--title.html.twig&#039; --&gt;
+&lt;span property=&quot;schema:name&quot; class=&quot;field field--name-title field--type-string field--label-hidden&quot;&gt;Jovenel Moise s&amp;#039;engage à poursuivre la lutte pour l&amp;#039;émancipation des masses en 2020&lt;/span&gt;
+
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/field/field--node--title.html.twig&#039; --&gt;
+
+
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;field&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   * field--node--uid--article.html.twig
+   x field--node--uid.html.twig
+   * field--node--article.html.twig
+   * field--uid.html.twig
+   * field--entity-reference.html.twig
+   * field.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/field/field--node--uid.html.twig&#039; --&gt;
+&lt;span rel=&quot;schema:author&quot; class=&quot;field field--name-uid field--type-entity-reference field--label-hidden&quot;&gt;
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;username&#039; --&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/user/username.html.twig&#039; --&gt;
+&lt;span lang=&quot;&quot; about=&quot;/user/8&quot; typeof=&quot;schema:Person&quot; property=&quot;schema:name&quot; datatype=&quot;&quot;&gt;gazettehaiti&lt;/span&gt;
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/user/username.html.twig&#039; --&gt;
+
+&lt;/span&gt;
+
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/field/field--node--uid.html.twig&#039; --&gt;
+
+
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;field&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   * field--node--created--article.html.twig
+   x field--node--created.html.twig
+   * field--node--article.html.twig
+   * field--created.html.twig
+   * field--created.html.twig
+   * field.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;themes/gazeta/templates/field--node--created.html.twig&#039; --&gt;
+&lt;span property=&quot;schema:dateCreated&quot; content=&quot;2019-12-25T20:43:00+00:00&quot; class=&quot;field field--name-created field--type-created field--label-hidden&quot;&gt;Wed, 12/25/2019 - 15:43&lt;/span&gt;
+
+&lt;!-- END OUTPUT from &#039;themes/gazeta/templates/field--node--created.html.twig&#039; --&gt;
+
+
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;links__node&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   x links--node.html.twig
+   x links--node.html.twig
+   * links.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/content/links--node.html.twig&#039; --&gt;
+
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/content/links--node.html.twig&#039; --&gt;
+
+</description>
+  <pubDate>Wed, 25 Dec 2019 20:43:00 +0000</pubDate>
+    <dc:creator>gazettehaiti</dc:creator>
+    <guid isPermaLink="false">862 at https://www.gazettehaiti.com</guid>
+    <comments>https://www.gazettehaiti.com/node/862#comments</comments>
+    </item>
+
+<!-- END OUTPUT from 'core/themes/classy/templates/views/views-view-row-rss.html.twig' -->
+
+
+
+<!-- THEME DEBUG -->
+<!-- THEME HOOK: 'views_view_row_rss' -->
+<!-- BEGIN OUTPUT from 'core/themes/classy/templates/views/views-view-row-rss.html.twig' -->
+<item>
+  <title>Opération chez un armurier connu Abby Larco/ une des armes saisies appartiendrait au Palais </title>
+  <link>https://www.gazettehaiti.com/node/861</link>
+  <description>
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;field&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   * field--node--title--article.html.twig
+   x field--node--title.html.twig
+   * field--node--article.html.twig
+   * field--title.html.twig
+   * field--string.html.twig
+   * field.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/field/field--node--title.html.twig&#039; --&gt;
+&lt;span property=&quot;schema:name&quot; class=&quot;field field--name-title field--type-string field--label-hidden&quot;&gt;Opération chez un armurier connu Abby Larco/ une des armes saisies appartiendrait au Palais &lt;/span&gt;
+
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/field/field--node--title.html.twig&#039; --&gt;
+
+
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;field&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   * field--node--uid--article.html.twig
+   x field--node--uid.html.twig
+   * field--node--article.html.twig
+   * field--uid.html.twig
+   * field--entity-reference.html.twig
+   * field.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/field/field--node--uid.html.twig&#039; --&gt;
+&lt;span rel=&quot;schema:author&quot; class=&quot;field field--name-uid field--type-entity-reference field--label-hidden&quot;&gt;
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;username&#039; --&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/user/username.html.twig&#039; --&gt;
+&lt;span lang=&quot;&quot; about=&quot;/user/8&quot; typeof=&quot;schema:Person&quot; property=&quot;schema:name&quot; datatype=&quot;&quot;&gt;gazettehaiti&lt;/span&gt;
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/user/username.html.twig&#039; --&gt;
+
+&lt;/span&gt;
+
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/field/field--node--uid.html.twig&#039; --&gt;
+
+
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;field&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   * field--node--created--article.html.twig
+   x field--node--created.html.twig
+   * field--node--article.html.twig
+   * field--created.html.twig
+   * field--created.html.twig
+   * field.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;themes/gazeta/templates/field--node--created.html.twig&#039; --&gt;
+&lt;span property=&quot;schema:dateCreated&quot; content=&quot;2019-12-25T18:47:54+00:00&quot; class=&quot;field field--name-created field--type-created field--label-hidden&quot;&gt;Wed, 12/25/2019 - 13:47&lt;/span&gt;
+
+&lt;!-- END OUTPUT from &#039;themes/gazeta/templates/field--node--created.html.twig&#039; --&gt;
+
+
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;links__node&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   x links--node.html.twig
+   x links--node.html.twig
+   * links.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/content/links--node.html.twig&#039; --&gt;
+
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/content/links--node.html.twig&#039; --&gt;
+
+</description>
+  <pubDate>Wed, 25 Dec 2019 18:47:54 +0000</pubDate>
+    <dc:creator>gazettehaiti</dc:creator>
+    <guid isPermaLink="false">861 at https://www.gazettehaiti.com</guid>
+    <comments>https://www.gazettehaiti.com/node/861#comments</comments>
+    </item>
+
+<!-- END OUTPUT from 'core/themes/classy/templates/views/views-view-row-rss.html.twig' -->
+
+
+
+<!-- THEME DEBUG -->
+<!-- THEME HOOK: 'views_view_row_rss' -->
+<!-- BEGIN OUTPUT from 'core/themes/classy/templates/views/views-view-row-rss.html.twig' -->
+<item>
+  <title>L&#039;opposition annonce une veillée patriotique et les funérailles d’un militant sur la place d&#039;armes des Gonaïves les 31 déc et 1er Janvier </title>
+  <link>https://www.gazettehaiti.com/node/860</link>
+  <description>
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;field&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   * field--node--title--article.html.twig
+   x field--node--title.html.twig
+   * field--node--article.html.twig
+   * field--title.html.twig
+   * field--string.html.twig
+   * field.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/field/field--node--title.html.twig&#039; --&gt;
+&lt;span property=&quot;schema:name&quot; class=&quot;field field--name-title field--type-string field--label-hidden&quot;&gt;L&amp;#039;opposition annonce une veillée patriotique et les funérailles d’un militant sur la place d&amp;#039;armes des Gonaïves les 31 déc et 1er Janvier &lt;/span&gt;
+
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/field/field--node--title.html.twig&#039; --&gt;
+
+
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;field&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   * field--node--uid--article.html.twig
+   x field--node--uid.html.twig
+   * field--node--article.html.twig
+   * field--uid.html.twig
+   * field--entity-reference.html.twig
+   * field.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/field/field--node--uid.html.twig&#039; --&gt;
+&lt;span rel=&quot;schema:author&quot; class=&quot;field field--name-uid field--type-entity-reference field--label-hidden&quot;&gt;
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;username&#039; --&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/user/username.html.twig&#039; --&gt;
+&lt;span lang=&quot;&quot; about=&quot;/user/8&quot; typeof=&quot;schema:Person&quot; property=&quot;schema:name&quot; datatype=&quot;&quot;&gt;gazettehaiti&lt;/span&gt;
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/user/username.html.twig&#039; --&gt;
+
+&lt;/span&gt;
+
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/field/field--node--uid.html.twig&#039; --&gt;
+
+
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;field&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   * field--node--created--article.html.twig
+   x field--node--created.html.twig
+   * field--node--article.html.twig
+   * field--created.html.twig
+   * field--created.html.twig
+   * field.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;themes/gazeta/templates/field--node--created.html.twig&#039; --&gt;
+&lt;span property=&quot;schema:dateCreated&quot; content=&quot;2019-12-24T01:28:00+00:00&quot; class=&quot;field field--name-created field--type-created field--label-hidden&quot;&gt;Mon, 12/23/2019 - 20:28&lt;/span&gt;
+
+&lt;!-- END OUTPUT from &#039;themes/gazeta/templates/field--node--created.html.twig&#039; --&gt;
+
+
+
+&lt;!-- THEME DEBUG --&gt;
+&lt;!-- THEME HOOK: &#039;links__node&#039; --&gt;
+&lt;!-- FILE NAME SUGGESTIONS:
+   x links--node.html.twig
+   x links--node.html.twig
+   * links.html.twig
+--&gt;
+&lt;!-- BEGIN OUTPUT from &#039;core/themes/classy/templates/content/links--node.html.twig&#039; --&gt;
+
+&lt;!-- END OUTPUT from &#039;core/themes/classy/templates/content/links--node.html.twig&#039; --&gt;
+
+</description>
+  <pubDate>Tue, 24 Dec 2019 01:28:00 +0000</pubDate>
+    <dc:creator>gazettehaiti</dc:creator>
+    <guid isPermaLink="false">860 at https://www.gazettehaiti.com</guid>
+    <comments>https://www.gazettehaiti.com/node/860#comments</comments>
+    </item>
+
+<!-- END OUTPUT from 'core/themes/classy/templates/views/views-view-row-rss.html.twig' -->
+
+
+  </channel>
+</rss>
+
+<!-- END OUTPUT from 'core/themes/classy/templates/views/views-view-rss.html.twig' -->
+
