@@ -200,8 +200,10 @@ const Core = (() => {
   const h53 = s => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36); };
   let DE = null; const deZu = o => { DE ??= {}; for (const k in o) if (o[k]) DE[k] = o[k]; }, deut = t => (DE && t && DE[h53(t)]) || '', he = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const txt = (t, n = 0) => { if (!t) return 'Ohne Beschreibung'; const d = deut(t), k = s => he(n && s.length > n ? s.slice(0, n - 2) + ' …' : s); return d ? `<span class="ut" lang="de" data-en="${he(t)}">${k(d)}</span>` : k(t); };
-  const orig = t => deut(t) ? '<button class="lk" data-or="1" title="Automatisch übersetzt. Zeigt den Originaltext.">Original</button>' : '';
+  // Weichen die beiden Übersetzungsprogramme voneinander ab, steht die zweite Fassung dabei
+  const US = {}, usZu = (t, u) => { if (u) US[h53(t)] = u; else delete US[h53(t)]; };
+  const orig = t => { if (!deut(t)) return ''; const u = US[h53(t)]; return '<button class="lk" data-or="1" title="Automatisch übersetzt. Zeigt den Originaltext.">Original</button>' + (u ? `<span class="us"><b>Übersetzung unsicher.</b> Zweite Fassung: „${he(u)}“</span>` : ''); };
   const hinw = () => DE ? 'Texte automatisch übersetzt, unübersetzte im englischen Original.' : 'Texte im englischen Original.';
-  return { h53, deZu, deut, txt, orig, hinw, GA, gattung, gName, maleGa, TH, ART, art, ungef, zeiten, neunM, thema, zeit, datiere, neueste, rang, lap, span, unzip, parse, enc, dec, rows, inter, sub, km2, KM, Y0, DY };
+  return { h53, deZu, usZu, deut, txt, orig, hinw, GA, gattung, gName, maleGa, TH, ART, art, ungef, zeiten, neunM, thema, zeit, datiere, neueste, rang, lap, span, unzip, parse, enc, dec, rows, inter, sub, km2, KM, Y0, DY };
 })();
 if (typeof module !== 'undefined') module.exports = Core;

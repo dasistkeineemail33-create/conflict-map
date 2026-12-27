@@ -2,7 +2,7 @@
 import fs from 'node:fs'; import zlib from 'node:zlib'; import { LAND } from './quellen.mjs';
 const G = JSON.parse(zlib.gunzipSync(fs.readFileSync(process.env.GAZ || '/tmp/gaz.json.gz')).toString('utf8'));
 export const nA = s => s.normalize('NFKC').toLowerCase().replace(/[\u064b-\u065f\u0670\u0640\u0591-\u05c7\u200c-\u200f\u202a-\u202e]/g, m => m === '\u200c' ? ' ' : '').replace(/[أإآٱ]/g, 'ا').replace(/[ىیي]/g, 'ي').replace(/ك/g, 'ک').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[’ʼ`´‘]/g, "'").replace(/ё/g, 'е');
-export const nL = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+export const nL = s => s.replace(/[\u200b\u2060\ufeff]/g, '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const KYR = /(?:ськ(?:ий|ого|ому|им|ої|ій|у|а|е|ою)|ск(?:ий|ого|ому|им|ой|ую|ая|ое)|ого|ому|ами|ями|ій|ий|ая|ое|ый|ой|ам|ах|ях|ів|їв|єв|ев|ов|ом|ем|ім|им|ою|ею|єю|ії|ію|ия|ию|ии|а|я|у|ю|і|и|ї|е|є|о|ь|й|ы|э)$/;
 const st = w => { w = w.replace(/^києв/, 'київ'); for (;;) { if (w.length < 5) return w; const v = w.replace(KYR, ''); if (v === w || v.length < 3) return w; w = v; } };
 // Wörter, die zugleich Ortsnamen sind

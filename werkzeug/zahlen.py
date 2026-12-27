@@ -17,7 +17,7 @@ tz=lambda s:(D.date.fromisoformat(s[:10])-D.date(1970,1,1)).days; heute=(D.datet
 Z=lies('zahlen.json',{}); S=Z.setdefault('stand',{}); F={}
 def teil(n,alle=0):
     def w(f):
-        if alle and jetzt-S.get(n,0)<alle*36e5 and Z.get(n) is not None: return
+        if alle and jetzt-S.get(n,0)<alle*36e5 and Z.get(n) is not None and not (n=='strom' and 'une' not in Z): return
         try: f(); S[n]=jetzt; print('ok',n)
         except Exception as e: F[n]=str(e)[:140]; print('!!',n,F[n])
     return w
