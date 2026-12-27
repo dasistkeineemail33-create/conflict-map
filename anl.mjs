@@ -1,19 +1,3 @@
-import fs from 'node:fs'; const W = ms => new Promise(r => setTimeout(r, ms)), UA = { 'User-Agent': 'Conflict-Map/3.0 (privat, nicht kommerziell)' };
-const Q = `charg|en|US|Kharg Island oil terminal
-charg|de|DE|Insel Charg Öl
-charg|ar|EG|جزيرة خرج النفط
-buschehr|en|US|Bushehr reactor Rosatom
-buschehr|ru|RU|АЭС Бушер
-nicolopez|es|US|refinería de La Habana Ñico López petróleo
-merowe|ar|EG|سد مروي مسيرات محولات
-bhamo|en|US|Bhamo Arakan KIA airport junta
-primorsk|en|US|Russia crude exports western ports Primorsk Novorossiysk December
-noworossijsk|en|US|Novorossiysk oil terminal
-noworossijsk|ru|RU|Новороссийск нефтетерминал
-polohy|uk|UA|Пологи міст ЗСУ
-rosdolne|ru|RU|железнодорожный мост Крым Джанкой Северо-Крымский канал
-switlodol|uk|UA|залізничний міст Світлодолинське
-taneco|ru|RU|ТАНЕКО возобновил
-salawat|ru|RU|Газпром нефтехим Салават бензин биржа
-nordbruecke|uk|UA|Північний міст Київ відновили`.split('\n').map(z => z.split('|')); const ent = s => String(s || '').replace(/<!\[CDATA\[|\]\]>/g, '').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, '&');
-const A = []; for (const [k, l, g, q] of Q) { try { const r = await fetch(`https://news.google.com/rss/search?q=${encodeURIComponent(q + ' when:60d')}&hl=${l}&gl=${g}&ceid=${g}:${l}`, { headers: UA }), t = await r.text(), I = t.split('<item>').slice(1).map(b => ({ z: Date.parse((/<pubDate>(.*?)</.exec(b) || [])[1]), t: ent((/<title>([\s\S]*?)<\/title>/.exec(b) || [])[1]), u: ent((/<link>(.*?)</.exec(b) || [])[1]) })).sort((a, b) => b.z - a.z); console.log('#', k, l, r.status, I.length); for (const i of I.slice(0, 8)) { A.push([k, l, new Date(i.z).toISOString().slice(0, 10), i.t, i.u]); console.log(new Date(i.z).toISOString().slice(5, 10), i.t.slice(0, 170)); } } catch (e) { console.log('!!', k, e.message); } await W(2600); } fs.writeFileSync('anl-aus.json', JSON.stringify(A));
+const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; Conflict-Map/3.0; privat, nicht kommerziell)', 'Accept-Language': 'ru,en;q=0.8' }, tx = t => t.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<\/(?:td|th)>/g, ' | ').replace(/<\/tr>/g, '\n').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&laquo;|&raquo;/g, '"').replace(/[ \t]+/g, ' ');
+for (const [u, r, n] of [['https://t-j.ru/oil-refinery-status/', /Текущее состояние/, 9000], ['https://world-nuclear.org/information-library/country-profiles/countries-g-n/iran', /Bushehr/, 0], ['https://ru.themoscowtimes.com/2026/12/07/benzin-i-neftepererabotka-v-rossii-obstanovka-na-dekabr-2026-goda-a813804', /НПЗ/, 6500], ['https://www.ufa1.ru/text/economics/2026/12/11/', /Салават/, 0]]) { try { const a = await fetch(u, { headers: UA }), t = tx(await a.text()); console.log('##', u, a.status, t.length); if (n) { const i = Math.max(0, t.lastIndexOf('Текущее состояние') > 0 && /t-j/.test(u) ? t.lastIndexOf('Текущее состояние') : t.search(r)); console.log(t.slice(i, i + n).replace(/\n\s*\n/g, '\n')); } else { let k = 0; for (const m of t.matchAll(new RegExp(r.source, 'g'))) { const s = t.slice(Math.max(0, m.index - 120), m.index + 260).replace(/\s+/g, ' '); if (/operat|restart|shut|2026|бензин|бирж/i.test(s)) { console.log('  ·', s); if (++k > 9) break; } } } } catch (e) { console.log('!!', u, e.message); } }
+import('node:fs').then(f => f.writeFileSync('anl-aus.json', '[]'));
