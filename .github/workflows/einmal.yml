@@ -1,0 +1,44 @@
+name: Restliche Texte
+on:
+  push:
+    branches: [probe]
+    paths: ['werkzeug/offen-vor.json', '.github/workflows/einmal.yml']
+permissions:
+  contents: write
+jobs:
+  teil:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [0, 1, 2, 3, 4, 5, 6, 7]
+    env:
+      HF_HOME: /tmp/hf
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: /tmp/hf
+          key: modelle-2
+      - run: python3 -m pip install -q --break-system-packages ctranslate2 sentencepiece huggingface_hub
+      - run: |
+          python3 -c "import json;V=json.load(open('werkzeug/offen-vor.json'));json.dump([[str(i),'en',v] for i,v in enumerate(V) if i%8==${{ matrix.n }}],open('/tmp/ein.json','w'))"
+          python3 werkzeug/mt.py /tmp/ein.json aus-${{ matrix.n }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aus-${{ matrix.n }}
+          path: aus-${{ matrix.n }}.json
+  fertig:
+    needs: teil
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: aus
+          merge-multiple: true
+      - run: |
+          git config user.name "Karten-Automat" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan probe-aus && git rm -rfq --cached . && git add -f aus && git commit -qm "Texte" && git push -fq origin probe-aus
