@@ -1,0 +1,59 @@
+name: Sprecher aufnehmen
+on:
+  workflow_run:
+    workflows: [Lage sammeln]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      minuten:
+        description: Höchstdauer der Aufnahme in Minuten
+        default: '40'
+  push:
+    branches: [main]
+    paths:
+      - 'werkzeug/ton.*'
+      - 'sprech.js'
+      - 'hand.js'
+      - '.github/workflows/sprecher.yml'
+permissions:
+  contents: write
+concurrency: sprecher
+jobs:
+  sprecher:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    env:
+      DATEN: ${{ github.workspace }}/d/
+      TON: ${{ github.workspace }}/ton/
+      HF_HOME: /tmp/hf
+      MINUTEN: ${{ inputs.minuten || '40' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Meldungen und Aufnahmen holen
+        run: |
+          mkdir -p d ton /tmp/hf
+          git fetch -q origin daten && git archive FETCH_HEAD | tar -x -C d
+          (git fetch -q origin ton && git archive FETCH_HEAD | tar -x -C ton) || echo "noch keine Aufnahmen"
+          node werkzeug/ton.mjs liste
+      - uses: actions/cache@v4
+        if: env.TON_NEU != '0'
+        with:
+          path: /tmp/hf
+          key: sprecher-1
+      - name: Aufnehmen und gegenhören
+        if: env.TON_NEU != '0'
+        run: |
+          which ffmpeg > /dev/null || (sudo apt-get update -qq && sudo apt-get install -yqq ffmpeg)
+          python3 -m pip install -q --break-system-packages faster-whisper
+          python3 werkzeug/ton.py
+      - name: Speichern
+        if: env.TON_NEU != '0'
+        run: |
+          node werkzeug/ton.mjs packen
+          cd ton && rm -rf .git && git init -q -b ton && git config user.name "Karten-Automat" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Aufnahmen $(date -u +'%F %H:%M') UTC"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ton
