@@ -63,13 +63,31 @@ cu|cibercuba|es|https://www.cibercuba.com/rss.xml|CiberCuba|
 cu|cubanet|es|https://www.cubanet.org/feed/|CubaNet|US-finanziert
 cu|oncuba|es|https://oncubanews.com/feed/|OnCuba|
 cu|periodico|es|https://www.periodicocubano.com/feed/|Periódico Cubano|
+cu|marti|es|https://www.martinoticias.com/api/|Martí Noticias|US-finanziert
+cu|granma|es|http://www.granma.cu/feed|Granma|kubanisches Staatsmedium
+cu|juventud|es|http://www.juventudrebelde.cu/get/rss/grupo/generales|Juventud Rebelde|kubanisches Staatsmedium
+cu|acn|es|http://www.acn.cu/?format=feed&type=rss|ACN|kubanische Staatsagentur
+cu|trabajadores|es|https://www.trabajadores.cu/feed/|Trabajadores|kubanisches Staatsmedium
+cu|radioreloj|es|https://www.radioreloj.cu/feed/|Radio Reloj|kubanisches Staatsmedium
+cu|venceremos|es|https://www.venceremos.cu/?format=feed&type=rss|Venceremos Guantánamo|kubanisches Staatsmedium
+cu|eltoque|es|https://eltoque.com/feed|elTOQUE|
+cu|cpm|es|https://cubanosporelmundo.com/feed/|Cubanos por el Mundo|
+cu|cn360|es|https://www.cubanoticias360.com/feed/|Cuba Noticias 360|
+cu|directorio|es|https://www.directoriocubano.info/feed/|Directorio Cubano|
+cu|bbcmundo|es|https://feeds.bbci.co.uk/mundo/rss.xml|BBC Mundo|
+cu|dwes|es|https://rss.dw.com/xml/rss-sp-all|Deutsche Welle|
+cu|usni|en|https://news.usni.org/feed|USNI News|
+cu|twz|en|https://www.twz.com/feed|The War Zone|
+cu|aviationist|en|https://theaviationist.com/feed/|The Aviationist|
+cu|havanatimes|en|https://havanatimes.org/feed/|Havana Times|
 ht|nouvelliste|fr|https://www.lenouvelliste.com/rss|Le Nouvelliste|
 ht|rezonodwes|fr|https://rezonodwes.com/?feed=rss2|Rezo Nòdwès|
 ht|haitiantimes|en|https://haitiantimes.com/feed/|The Haitian Times|
 ht|vantbef|fr|https://vantbefinfo.com/feed/|Vant Bèf Info|
 ht|juno7|fr|https://www.juno7.ht/feed/|Juno7|`.split('\n').map(z => { const [k, id, l, u, n, p] = z.split('|'); return { k, id, l, u, n, p }; });
 // Schlagzeilen aus Google News je Karte, in der Landessprache
-export const GNEWS = [['ua', 'uk', 'UA', 'ракетний удар OR дрони OR фронт'], ['sd', 'ar', 'EG', 'السودان (الدعم السريع OR الجيش OR غارة OR مسيرة)'], ['ye', 'ar', 'EG', 'اليمن (الحوثي OR غارة OR جبهة OR تعز OR مأرب)'], ['me', 'ar', 'EG', '(غزة OR لبنان OR سوريا) (غارة OR قصف OR توغل)'], ['mm', 'my', 'MM', 'တိုက်ပွဲ OR လေကြောင်းတိုက်ခိုက်'], ['cu', 'es', 'US', 'Cuba (Guantánamo OR militar OR ataque OR portaaviones OR bloqueo)'], ['ht', 'fr', 'FR', 'Haïti (gangs OR police OR attaque OR "Viv Ansanm" OR soldats)']];
+export const GNEWS = [['ua', 'uk', 'UA', 'ракетний удар OR дрони OR фронт'], ['sd', 'ar', 'EG', 'السودان (الدعم السريع OR الجيش OR غارة OR مسيرة)'], ['ye', 'ar', 'EG', 'اليمن (الحوثي OR غارة OR جبهة OR تعز OR مأرب)'], ['me', 'ar', 'EG', '(غزة OR لبنان OR سوريا) (غارة OR قصف OR توغل)'], ['mm', 'my', 'MM', 'တိုက်ပွဲ OR လေကြောင်းတိုက်ခိုက်'], ['cu', 'es', 'US', 'Cuba (Guantánamo OR militar OR ataque OR portaaviones OR bloqueo)'], ['ht', 'fr', 'FR', 'Haïti (gangs OR police OR attaque OR "Viv Ansanm" OR soldats)'],
+  ['cu', 'es', 'MX', '"La Habana" (explosiones OR bombardeo OR ataque OR astillero OR heridos)'], ['cu', 'en', 'US', 'Cuba (strike OR military OR Guantanamo OR Navy OR blockade)'], ['mm', 'en', 'US', 'Myanmar (junta OR airstrike OR "Arakan Army" OR resistance OR troops)'], ['ht', 'en', 'US', 'Haiti (gangs OR police OR "Gang Suppression Force" OR attack)'], ['sd', 'en', 'US', 'Sudan (RSF OR army OR drone OR Darfur OR Kordofan OR Gedaref)'], ['ye', 'en', 'US', 'Yemen (Houthi OR airstrike OR Taiz OR Marib OR Hodeidah)']];
 // Kriegsbezug: Wortteile je Sprache. Mindestens eines muss vorkommen, keines aus NEIN.
 export const JA = {
   uk: /атак|удар|обстріл|загин|поранен|дрон|бпла|шахед|ракет|наступ|фронт|штурм|вибух|\bппо\b|окуп|звільнен|деокуп|зіткнен|бойов|\bбо[їя]х?\b|прилі?т|збит|збил|підрив|евакуац|блекаут|знеструм|полон|генштаб|армі|військ/i,
