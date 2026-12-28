@@ -1,7 +1,7 @@
 # Nimmt die Zeilen aus ton.mjs auf: Qwen3-TTS 1.7B (Alibaba, Apache 2.0) über llama.cpp, nach dem Klang einer Aufnahme von Thorsten Müller (Thorsten-Voice, CC0, von ihm für freie Sprachausgabe gespendet).
 # Jede Aufnahme wird mit Whisper gegengehört. Weicht das Gehörte vom Text ab, wird neu aufgenommen. Gelingt es dreimal nicht, bleibt die Zeile weg.
 import base64,difflib,hashlib,json,os,re,subprocess,sys,time,urllib.parse,urllib.request
-TON=os.environ.get('TON','ton/'); HF=os.environ.get('HF_HOME','/tmp/hf'); BIS=time.time()+60*float(os.environ.get('MINUTEN') or 25); PORT=8089; START=time.time()
+TON=os.environ.get('TON','ton/'); AUS=os.environ.get('AUS','aus/'); TEIL=int(os.environ.get('TEIL') or 0); TEILE=int(os.environ.get('TEILE') or 1); os.makedirs(AUS,exist_ok=True); HF=os.environ.get('HF_HOME','/tmp/hf'); BIS=time.time()+60*float(os.environ.get('MINUTEN') or 20); PORT=8089; START=time.time()
 BAU='b12986'; SHA='bfd3da4c02d8ef0df39c4a136a91c8f407f30076fa204a8ad743d27f64c06863'; MODELL='ggml-org/Qwen3-TTS-12Hz-1.7B-Base-GGUF'
 def sag(*a): print(f'[{time.time()-START:6.0f}s]',*a,flush=True)
 def hol(u,daten=None,kopf={},frist=120):
@@ -32,17 +32,23 @@ def sprich(t,ref,saat):
         for k in ('speaker_ref_text','n_predict'):
             if k not in OHNE and (k in m or 'ref' in m or 'encoder' in m): OHNE.add(k); sag('ohne',k,'weiter'); return sprich(t,ref,saat)
         raise
-# ---------- Gegenhören
-OHR=None
-def hoere(f):
-    global OHR
-    if OHR is None:
-        from faster_whisper import WhisperModel
-        OHR=WhisperModel('large-v3-turbo',device='cpu',compute_type='int8',cpu_threads=os.cpu_count()); tk=OHR.hf_tokenizer; OHR.ziffern=[-1]+[i for w,i in tk.get_vocab().items() if any(c.isdigit() for c in w) and not w.startswith('<|')]
+# ---------- Gegenhören: zuerst ein kleines Modell, bei Zweifeln das große. Ziffern im Gehörten schreibt dieselbe Regel aus wie beim gesprochenen Text (ton.mjs laut)
+OHR={}; NODE=None
+def hoere(f,gross=False):
     import numpy as np
+    n='large-v3-turbo' if gross else 'small'
+    if n not in OHR:
+        from faster_whisper import WhisperModel
+        OHR[n]=WhisperModel(n,device='cpu',compute_type='int8',cpu_threads=os.cpu_count())
     x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-f','s16le','-ac','1','-ar','16000','-'],check=True,capture_output=True).stdout,np.int16).astype(np.float32)/32768 # selbst einlesen, unabhängig von der Fassung von PyAV
-    S,_=OHR.transcribe(x,language='de',beam_size=2,suppress_tokens=OHR.ziffern,condition_on_previous_text=False,without_timestamps=True); return ' '.join(s.text.strip() for s in S)
-def norm(s): return re.sub(r'[^a-zäöüß]','',s.lower().replace('ph','f').replace('y','i').replace('c','k'))
+    S,_=OHR[n].transcribe(x,language='de',beam_size=2,condition_on_previous_text=False,without_timestamps=True); return worte(' '.join(s.text.strip() for s in S))
+def worte(t):
+    global NODE
+    if NODE is None: NODE=subprocess.Popen(['node',os.path.join(os.path.dirname(os.path.abspath(__file__)),'ton.mjs'),'laut'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,encoding='utf8',bufsize=1)
+    NODE.stdin.write(re.sub(r'\s+',' ',t)+'\n'); NODE.stdin.flush(); return NODE.stdout.readline().strip()
+def norm(s):
+    s=re.sub(r'\b(\w*(?:zigst|ßigst|zehnt|erst|zweit|dritt|viert|fünft|sechst|siebt|acht|neunt|elft|zwölft)e)[nrs]\b',r'\1',s.lower()); s=re.sub(r'\bein(?:hundert|tausend)',lambda m:m.group(0)[3:],s)
+    return re.sub(r'[^a-zäöüß]','',s.replace('ph','f').replace('y','i').replace('c','k').replace('ß','ss'))
 def abweichung(a,b):
     a,b=norm(a),norm(b)
     if not a: return 1
@@ -57,12 +63,15 @@ def zahlenfehlen(t,g):
     g1=norm(g); return [z for z in ZW.findall(t) if norm(z) not in g1]
 def dauer(f): return float(laufe('ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f).stdout)
 FILTER='silenceremove=start_periods=1:start_silence=0.05:start_threshold=-46dB,areverse,silenceremove=start_periods=1:start_silence=0.12:start_threshold=-46dB,areverse,loudnorm=I=-17:TP=-1.5:LRA=9,aresample=24000'
+def pruefe(t,f,s,gross=False):
+    g=hoere(f,gross); a=abweichung(t,g); zf=zahlenfehlen(t,g); tempo=len(t)/max(.1,s); return a+.12*len(zf)+(.3 if not 8<tempo<24 else 0),f,s,g,a,zf,tempo
 def nimm_auf(t,ref,id,saat0=7,versuche=3):
     best=None
     for v in range(versuche):
-        w=f'/tmp/{id}-{v}.wav'; open(w,'wb').write(sprich(t,ref,saat0+v*101)); laufe('ffmpeg','-y','-loglevel','error','-i',w,'-af',FILTER,'-ac','1',w+'.n.wav'); s=dauer(w+'.n.wav'); g=hoere(w+'.n.wav'); a=abweichung(t,g); zf=zahlenfehlen(t,g); tempo=len(t)/max(.1,s); wert=a+.12*len(zf)+(.3 if not 8<tempo<24 else 0)
-        if best is None or wert<best[0]: best=(wert,w+'.n.wav',s,g,a,zf,tempo)
-        if a<=.08 and not zf and 9<tempo<22: break
+        w=f'/tmp/{id}-{v}.wav'; open(w,'wb').write(sprich(t,ref,saat0+v*101)); laufe('ffmpeg','-y','-loglevel','error','-i',w,'-af',FILTER,'-ac','1',w+'.n.wav'); s=dauer(w+'.n.wav'); b=pruefe(t,w+'.n.wav',s)
+        if b[0]>.06: b=min(b,pruefe(t,w+'.n.wav',s,True))
+        if best is None or b[0]<best[0]: best=b
+        if best[4]<=.1 and not best[5] and 9<best[6]<22: break
     return best
 # ---------- Vorlage: eine Aufnahme von 5 bis 12 Sekunden, neutral gelesen; aus sechs Kandidaten gewinnt die, nach der das Modell drei Probesätze am genauesten spricht
 PROBE=['Die Meldungen der letzten drei Tage.','Libanesische Sicherheitskreise melden am frühen Morgen drei israelische Luftangriffe auf einen Vorort im Süden Beiruts. Israels Armee bestreitet das.','Der Nationale Verteidigungsrat trifft die nötigen Maßnahmen, die Streitkräfte seien bereit, jeden Angriff abzuwehren.']
@@ -84,9 +93,9 @@ def vorlage():
             open('/tmp/v.bin','wb').write(hol(u)); laufe('ffmpeg','-y','-loglevel','error','-i','/tmp/v.bin','-af','loudnorm=I=-20:TP=-2,aresample=24000','-ac','1','/tmp/v.wav'); ref={'text':t,'b64':base64.b64encode(open('/tmp/v.wav','rb').read()).decode(),'id':i,'quelle':'Thorsten-Voice TV-44kHz-Full, TV-2022.10-Neutral (CC0)'}; g0=abweichung(t,hoere('/tmp/v.wav')); W=[nimm_auf(p,ref,f'p{len(E)}-{j}',versuche=1) for j,p in enumerate(PROBE)]; w=sum(x[0] for x in W)/len(W); E.append((w,ref)); sag('Vorlage',i,round(s,1),'s, Abweichung Original',round(g0,3),'Proben',[(round(x[4],3),round(x[6],1)) for x in W],'|',t[:80])
         except Exception as e: sag('Vorlage geht nicht',i,repr(e)[:200])
     if not E: print(open('/tmp/llama.log').read()[-4000:]); raise SystemExit('keine brauchbare Vorlage')
-    E.sort(key=lambda x:x[0]); ref=E[0][1]; json.dump(ref,open(f,'w',encoding='utf8'),ensure_ascii=False); sag('gewählt',ref['id']); return ref
+    E.sort(key=lambda x:x[0]); ref=E[0][1]; [json.dump(ref,open(x,'w',encoding='utf8'),ensure_ascii=False) for x in (f,AUS+'stimme.json')]; sag('gewählt',ref['id']); return ref
 if __name__=='__main__':
-    L=json.load(open('/tmp/ton-ein.json',encoding='utf8'))
+    L=json.load(open('/tmp/ton-ein.json',encoding='utf8'))[TEIL::TEILE]
     if not L: print('nichts aufzunehmen'); sys.exit()
     P=dienst()
     try:
@@ -98,9 +107,9 @@ if __name__=='__main__':
             except Exception as e: sag('nicht aufgenommen',repr(e)[:160],'|',z['t'][:70]); weg+=1; 
             else:
                 gut=b[4]<=.2 and len(b[5])<=(0 if len(z['t'])<160 else 1)
-                if gut: laufe('ffmpeg','-y','-loglevel','error','-i',b[1],'-ac','1','-ar','24000','-b:a','48k','-map_metadata','-1',f"{TON}{z['id']}.mp3"); aus['t'][z['id']]=round(b[2],1); ton+=b[2]; rech+=time.time()-t0
+                if gut: laufe('ffmpeg','-y','-loglevel','error','-i',b[1],'-ac','1','-ar','24000','-b:a','48k','-map_metadata','-1',f"{AUS}{z['id']}.mp3"); aus['t'][z['id']]=round(b[2],1); ton+=b[2]; rech+=time.time()-t0
                 else: weg+=1
                 if n<14 or not gut or b[4]>.1: sag('ok ' if gut else 'WEG',round(b[4],3),b[5],round(b[6],1),'Z/s |',z['t'][:150],'| gehört:',b[3][:170])
-            if weg>12 and weg>n/2: sag('zu viele Fehler, Abbruch'); break
-        sag('aufgenommen',len(aus['t']),'weggelassen',weg,'Ton',round(ton),'s, Rechenzeit je Sekunde Ton',round(rech/max(1,ton),2)); json.dump(aus,open('/tmp/ton-aus.json','w'))
+            if weg>8 and weg>n/2: sag('zu viele Fehler, Abbruch'); break
+        sag('aufgenommen',len(aus['t']),'weggelassen',weg,'Ton',round(ton),'s, Rechenzeit je Sekunde Ton',round(rech/max(1,ton),2)); json.dump(aus,open(f'{AUS}aus-{TEIL}.json','w'))
     finally: P.terminate()

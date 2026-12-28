@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
     inputs:
       minuten:
-        description: Höchstdauer der Aufnahme in Minuten
-        default: '40'
+        description: Höchstdauer der Aufnahme je Rechner in Minuten
+        default: '20'
   push:
     branches: [main]
     paths:
@@ -18,41 +18,99 @@ on:
 permissions:
   contents: write
 concurrency: sprecher
+env:
+  DATEN: ${{ github.workspace }}/d/
+  TON: ${{ github.workspace }}/ton/
+  AUS: ${{ github.workspace }}/aus/
 jobs:
-  sprecher:
+  plan:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 80
-    env:
-      DATEN: ${{ github.workspace }}/d/
-      TON: ${{ github.workspace }}/ton/
-      HF_HOME: /tmp/hf
-      MINUTEN: ${{ inputs.minuten || '40' }}
+    timeout-minutes: 10
+    outputs:
+      n: ${{ steps.p.outputs.n }}
+      teile: ${{ steps.p.outputs.teile }}
+      anzahl: ${{ steps.p.outputs.anzahl }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Meldungen und Aufnahmen holen
+      - name: Welche Zeilen fehlen
+        id: p
         run: |
-          mkdir -p d ton /tmp/hf
+          mkdir -p d ton liste
           git fetch -q origin daten && git archive FETCH_HEAD | tar -x -C d
           (git fetch -q origin ton && git archive FETCH_HEAD | tar -x -C ton) || echo "noch keine Aufnahmen"
-          node werkzeug/ton.mjs liste
+          node werkzeug/ton.mjs plan
+          cp /tmp/ton-ein.json liste/ && (cp ton/stimme.json liste/ || true)
+      - uses: actions/upload-artifact@v4
+        if: steps.p.outputs.n != '0'
+        with:
+          name: liste
+          path: liste/
+          retention-days: 1
+  aufnehmen:
+    needs: plan
+    if: needs.plan.outputs.n != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        teil: ${{ fromJson(needs.plan.outputs.teile) }}
+    env:
+      HF_HOME: /tmp/hf
+      MINUTEN: ${{ inputs.minuten || '20' }}
+      TEIL: ${{ matrix.teil }}
+      TEILE: ${{ needs.plan.outputs.anzahl }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: liste
+          path: liste/
       - uses: actions/cache@v4
-        if: env.TON_NEU != '0'
         with:
           path: /tmp/hf
-          key: sprecher-1
+          key: sprecher-2
+          restore-keys: sprecher-
       - name: Aufnehmen und gegenhören
-        if: env.TON_NEU != '0'
         run: |
-          which ffmpeg > /dev/null || (sudo apt-get update -qq && sudo apt-get install -yqq ffmpeg)
+          mkdir -p ton aus /tmp/hf && cp liste/ton-ein.json /tmp/ && (cp liste/stimme.json ton/ || true)
+          which ffmpeg > /dev/null || (sudo apt-get update -qq && sudo apt-get install -yqq --no-install-recommends ffmpeg > /dev/null)
           python3 -m pip install -q --break-system-packages faster-whisper
           python3 werkzeug/ton.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ton-${{ matrix.teil }}
+          path: aus/
+          retention-days: 1
+          if-no-files-found: ignore
+  speichern:
+    needs: [plan, aufnehmen]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.n != '0' && needs.aufnehmen.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ton-*
+          path: aus/
+          merge-multiple: true
       - name: Speichern
-        if: env.TON_NEU != '0'
         run: |
+          mkdir -p d ton aus
+          git fetch -q origin daten && git archive FETCH_HEAD | tar -x -C d
+          (git fetch -q origin ton && git archive FETCH_HEAD | tar -x -C ton) || echo "noch keine Aufnahmen"
           node werkzeug/ton.mjs packen
           cd ton && rm -rf .git && git init -q -b ton && git config user.name "Karten-Automat" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -qm "Aufnahmen $(date -u +'%F %H:%M') UTC"
