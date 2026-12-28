@@ -39,7 +39,9 @@ def hoere(f):
     if OHR is None:
         from faster_whisper import WhisperModel
         OHR=WhisperModel('large-v3-turbo',device='cpu',compute_type='int8',cpu_threads=os.cpu_count()); tk=OHR.hf_tokenizer; OHR.ziffern=[-1]+[i for w,i in tk.get_vocab().items() if any(c.isdigit() for c in w) and not w.startswith('<|')]
-    S,_=OHR.transcribe(f,language='de',beam_size=2,suppress_tokens=OHR.ziffern,condition_on_previous_text=False,without_timestamps=True); return ' '.join(s.text.strip() for s in S)
+    import numpy as np
+    x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-f','s16le','-ac','1','-ar','16000','-'],check=True,capture_output=True).stdout,np.int16).astype(np.float32)/32768 # selbst einlesen, unabhängig von der Fassung von PyAV
+    S,_=OHR.transcribe(x,language='de',beam_size=2,suppress_tokens=OHR.ziffern,condition_on_previous_text=False,without_timestamps=True); return ' '.join(s.text.strip() for s in S)
 def norm(s): return re.sub(r'[^a-zäöüß]','',s.lower().replace('ph','f').replace('y','i').replace('c','k'))
 def abweichung(a,b):
     a,b=norm(a),norm(b)
@@ -62,19 +64,19 @@ def nimm_auf(t,ref,id,saat0=7,versuche=3):
         if best is None or wert<best[0]: best=(wert,w+'.n.wav',s,g,a,zf,tempo)
         if a<=.08 and not zf and 9<tempo<22: break
     return best
-# ---------- Vorlage: eine Aufnahme von 7 bis 12 Sekunden, neutral gelesen; aus zwölf Kandidaten gewinnt die, nach der das Modell drei Probesätze am genauesten spricht
+# ---------- Vorlage: eine Aufnahme von 5 bis 12 Sekunden, neutral gelesen; aus sechs Kandidaten gewinnt die, nach der das Modell drei Probesätze am genauesten spricht
 PROBE=['Die Meldungen der letzten drei Tage.','Libanesische Sicherheitskreise melden am frühen Morgen drei israelische Luftangriffe auf einen Vorort im Süden Beiruts. Israels Armee bestreitet das.','Der Nationale Verteidigungsrat trifft die nötigen Maßnahmen, die Streitkräfte seien bereit, jeden Angriff abzuwehren.']
 def vorlage():
     f=TON+'stimme.json'
     if os.path.exists(f): return json.load(open(f,encoding='utf8'))
     K=[]
-    for o in (400,2600,5200,7800,10400):
+    for o in (300,1700,3100,4500,5900,7300,8700,10100,11500):
         u='https://datasets-server.huggingface.co/rows?'+urllib.parse.urlencode({'dataset':'Thorsten-Voice/TV-44kHz-Full','config':'TV-2022.10-Neutral','split':'train','offset':o,'length':100})
         try: Z=json.loads(hol(u))['rows']
         except Exception as e: sag('Vorlage',o,str(e)[:120]); continue
         for z in Z:
             r=z['row']; t=(r.get('text') or '').strip(); s=float(r.get('durationSeconds') or 0); a=r.get('audio'); a=a[0] if isinstance(a,list) else a
-            if 7<=s<=12 and t.endswith('.') and not re.search(r'[\d"„“»«:;()]',t) and 12.5<len(t)/s<17 and a and a.get('src'): K.append((abs(len(t)/s-14.8),t,s,a['src'],r.get('id')))
+            if 5.2<=s<=12 and len(t)>=70 and t.endswith('.') and not re.search(r'[\d"„“»«:;()]',t) and 12<len(t)/s<18 and a and a.get('src'): K.append((abs(len(t)/s-14.8)-min(s,9)*.15,t,s,a['src'],r.get('id')))
     if not K: raise SystemExit('keine Vorlage gefunden')
     K.sort(); sag('Kandidaten',len(K)); E=[]
     for _,t,s,u,i in K[:6]:

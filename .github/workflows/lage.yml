@@ -11,6 +11,7 @@ on:
     branches: [main]
     paths:
       - 'werkzeug/**'
+      - '!werkzeug/ton.*'
       - '.github/workflows/lage.yml'
 permissions:
   contents: write
