@@ -18,13 +18,13 @@ concurrency: lage
 jobs:
   lage:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 90
     env:
       DATEN: ${{ github.workspace }}/d/
       TMP_L: /tmp/
       GAZ: /tmp/gaz/gaz.json.gz
       HF_HOME: /tmp/hf
-      MAX: ${{ github.event_name == 'push' && '130' || inputs.max || '60' }}
+      MAX: ${{ inputs.max || '60' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
