@@ -49,15 +49,15 @@ R={'sd':'northern|Nord|19.3|29.5;khartoum|Khartum|15.8|33;redsea|Rotes Meer|19.9
 nrm=lambda s:re.sub(r'[^a-z]','',s.lower()); ORT={k:{n:x for r in v.split(';') for x in [r.split('|')] for n in x[0].split(',')} for k,v in R.items()}
 def ort(k,n):
     x=ORT[k].get(nrm(n)) or ORT[k].get(re.sub(r'(state|governorate|oblast|region)$','',nrm(n))); return x and [x[1],float(x[2]),float(x[3])]
-FEHLT=lambda n:'ohne Angabe der Region' if not n.strip() else 'teilweise besetzte Oblaste' if 'ccupied' in n else n
+FEHLT=lambda n:'ohne Angabe der Region' if not n.strip() else 'teilweise besetzte Oblaste' if 'ccupied' in n else 'Gebiete mit lückenhafter Stichprobe' if 'ncomplete' in n else 'unbekannt' if n.strip().lower()=='unknown' else n
 def tab(res):
     L=list(csv.DictReader(io.StringIO(hol(res['download_url'] if res.get('download_url') else res['url'],240)))); return [x for x in L if not str(x.get('location_code','')).startswith('#')]
 eb=lambda x:int(x['admin_level']) if (x.get('admin_level') or '').isdigit() else 2 if x.get('admin2_code') or x.get('provider_admin2_name') else 1 if x.get('admin1_code') or x.get('provider_admin1_name') else 0
 za=lambda x:int(float(x or 0)); a1=lambda x:x.get('admin1_name') or x.get('provider_admin1_name') or ''
 def hdx():
     A=lies('mensch.json',{}); 
-    if jetzt-A.get('z',0)<20*36e5 and A.get('r')==3: return
-    O={'z':jetzt,'r':3,'k':A.get('k',{})}
+    if jetzt-A.get('z',0)<20*36e5 and A.get('r')==4: return
+    O={'z':jetzt,'r':4,'k':A.get('k',{})}
     for iso,k in (('sdn','sd'),('yem','ye'),('hti','ht'),('ukr','ua'),('lbn','lb'),('syr','sy'),('pse','ps')):
         E=O['k'].setdefault(k,{})
         try: P=json.loads(hol('https://data.humdata.org/api/3/action/package_show?id=hdx-hapi-'+iso))['result']['resources']
@@ -68,20 +68,20 @@ def hdx():
             try:
                 L=tab(r); U='https://data.humdata.org/dataset/hdx-hapi-'+iso
                 if was=='v':
-                    # Runden der Zählung. Manche erfassen nur eine neue Fluchtbewegung (Jemen: Westküste). Es gilt die Erhebung mit der höchsten Zahl der letzten 13 Monate und von ihr die jüngste Runde, die mindestens 60 von 100 ihrer Regionen abdeckt
+                    # Runden der Zählung. Manche erfassen nur eine neue Fluchtbewegung (Jemen: Westküste). Es gilt die Erhebung mit der höchsten Zahl der letzten 13 Monate und von ihr die jüngste Runde, die mindestens 60 von 100 ihrer Regionen abdeckt. Eine neuere Runde einer anderen Erhebung geht vor, wenn sie ähnlich viele Menschen und Regionen erfasst (Ukraine: Umfrage und Registrierung)
                     G={}
                     for x in L: G.setdefault((x.get('operation') or '',x.get('assessment_type') or '',x.get('reporting_round') or '',x['reference_period_start'][:10],x['reference_period_end'][:10]),[]).append(x)
                     M=[]
                     for g,X in G.items():
                         e=max(eb(x) for x in X); Y=[x for x in X if eb(x)==e]; M.append((g[4],sum(za(x['population']) for x in Y),g,Y,len({a1(x) for x in Y if za(x['population'])})))
-                    M.sort(key=lambda m:m[0]); J=[m for m in M if m[0]>=(D.date.fromisoformat(M[-1][0])-D.timedelta(400)).isoformat()]; print(k,'Erhebungen',{o:(max(m[1] for m in J if m[2][0]==o),max(m[0] for m in J if m[2][0]==o)) for o in {m[2][0] for m in J}}); OP=max(J,key=lambda m:m[1])[2][0]; J=[m for m in J if m[2][0]==OP]; hi=max(m[4] for m in J); hz=max(m[1] for m in J); print(k,'Runden',[(m[2][1],m[2][2],m[0],m[1],m[4]) for m in J[-6:]],'Regionen höchstens',hi)
-                    b=[m for m in J if m[4]>=hi*.6][-1]; S={}
+                    M.sort(key=lambda m:m[0]); J=[m for m in M if m[0]>=(D.date.fromisoformat(M[-1][0])-D.timedelta(400)).isoformat()]; print(k,'Erhebungen',{o:(max(m[1] for m in J if m[2][0]==o),max(m[0] for m in J if m[2][0]==o)) for o in {m[2][0] for m in J}}); OP=max(J,key=lambda m:m[1])[2][0]; JA=J; J=[m for m in J if m[2][0]==OP]; hi=max(m[4] for m in J); hz=max(m[1] for m in J); print(k,'Runden',[(m[2][1],m[2][2],m[0],m[1],m[4]) for m in J[-6:]],'Regionen höchstens',hi)
+                    b=[m for m in J if m[4]>=hi*.6][-1]; b=max([b]+[m for m in JA if m[2][0]!=OP and m[1]>=b[1]*.6 and m[4]>=hi*.6],key=lambda m:m[0]); OP=b[2][0]; EIG=sum(1 for m in M if m[2][0]==OP); S={}
                     for x in b[3]: S[a1(x)]=S.get(a1(x),0)+za(x['population'])
                     o=[]; fe=[]
                     for n,v in S.items(): q=ort(k,n); o.append([*(q or [FEHLT(n),0,0]),v]); q or fe.append(n)
                     V=[]
                     for m in M:
-                        if m[4]>=hi*.6 and (m[2][0]==OP or m[1]>=hz*.4): V=[y for y in V if y[0]!=tag(m[0])]+[[tag(m[0]),m[1]]]
+                        if m[4]>=hi*.6 and (m[2][0]==OP or EIG<3 and m[1]>=hz*.4): V=[y for y in V if y[0]!=tag(m[0])]+[[tag(m[0]),m[1]]]
                     E['v']={'d':[tag(b[2][3]),tag(b[2][4])],'n':b[1],'o':sorted(o,key=lambda y:-y[3]),'u':U,'q':b[2][1],'l':V[-60:]}; print(k,'Vertriebene',b[1],b[0],'ohne Ort',fe[:8])
                 else:
                     # IPC: die Auswertung, deren Zeitraum heute einschließt, sonst die jüngste. Ganzes Land aus der obersten Ebene, Regionen aus Ebene 1 oder als Summe aus Ebene 2
