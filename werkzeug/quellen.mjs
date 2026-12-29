@@ -39,6 +39,24 @@ mm|rfa|my|https://www.rfa.org/burmese/rss2.xml|Radio Free Asia|
 mm|bbcmy|my|https://feeds.bbci.co.uk/burmese/rss.xml|BBC Birma|
 mm|kachin|en|https://kachinnews.com/feed/|Kachin News Group|
 mm|karen|en|https://karennews.org/feed/|Karen News|
+mm|mizzima|my|https://www.mizzimaburmese.com/rss.xml|Mizzima|
+mm|mizzimaen|en|https://eng.mizzima.com/rss.xml|Mizzima|
+mm|bni|my|https://www.bnionline.net/mm/rss.xml|BNI|
+mm|bnien|en|https://www.bnionline.net/en/rss.xml|BNI|
+mm|khitthit|my|https://yktnews.com/feed/|Khit Thit Media|
+mm|narinjara|my|https://www.narinjara.com/feed|Narinjara|
+mm|dmg|my|https://burmese.dmediag.com/rss|DMG|
+mm|dmgen|en|https://www.dmediag.com/rss|DMG|
+mm|monnews|my|https://monnews.org/feed/|Mon News Agency|
+mm|kantarawaddy|my|https://ktnews.org/feed/|Kantarawaddy Times|
+mm|moemaka|my|https://moemaka.net/feed|MoeMaKa|
+mm|moemakaen|en|https://moemaka.net/eng/feed|MoeMaKa|
+mm|voa|my|https://burmese.voanews.com/api/|VOA Birma|US-finanziert
+mm|frontier|en|https://www.frontiermyanmar.net/en/feed/|Frontier Myanmar|
+mm|peace|en|https://mmpeacemonitor.org/feed/|Myanmar Peace Monitor|
+mm|gnlm|en|https://www.gnlm.com.mm/feed/|Global New Light of Myanmar|Staatszeitung der Militärregierung
+mm|kicnews|my|https://kicnews.org/feed/|KIC|
+mm|shanen|en|https://english.shannews.org/feed|Shan News|
 me|ynet|he|https://www.ynet.co.il/Integration/StoryRss1854.xml|Ynet|
 me|walla|he|https://rss.walla.co.il/feed/22|Walla|
 me|haaretz|he|https://www.haaretz.co.il/srv/rss---feedly|Haaretz|
@@ -80,7 +98,7 @@ ht|haitiantimes|en|https://haitiantimes.com/feed/|The Haitian Times|
 ht|vantbef|fr|https://vantbefinfo.com/feed/|Vant Bèf Info|
 ht|juno7|fr|https://www.juno7.ht/feed/|Juno7|`.split('\n').map(z => { const [k, id, l, u, n, p] = z.split('|'); return { k, id, l, u, n, p }; });
 // Schlagzeilen aus Google News je Karte, in der Landessprache
-export const GNEWS = [['ua', 'uk', 'UA', 'ракетний удар OR дрони OR фронт'], ['sd', 'ar', 'EG', 'السودان (الدعم السريع OR الجيش OR غارة OR مسيرة)'], ['ye', 'ar', 'EG', 'اليمن (الحوثي OR غارة OR جبهة OR تعز OR مأرب)'], ['me', 'ar', 'EG', '(غزة OR لبنان OR سوريا) (غارة OR قصف OR توغل)'], ['mm', 'my', 'MM', 'တိုက်ပွဲ OR လေကြောင်းတိုက်ခိုက်'], ['cu', 'es', 'US', 'Cuba (Guantánamo OR militar OR ataque OR portaaviones OR bloqueo)'], ['ht', 'fr', 'FR', 'Haïti (gangs OR police OR attaque OR "Viv Ansanm" OR soldats)'],
+export const GNEWS = [['ua', 'uk', 'UA', 'ракетний удар OR дрони OR фронт'], ['sd', 'ar', 'EG', 'السودان (الدعم السريع OR الجيش OR غارة OR مسيرة)'], ['ye', 'ar', 'EG', 'اليمن (الحوثي OR غارة OR جبهة OR تعز OR مأرب)'], ['me', 'ar', 'EG', '(غزة OR لبنان OR سوريا) (غارة OR قصف OR توغل)'], ['mm', 'my', 'MM', 'တိုက်ပွဲ OR လေကြောင်း OR စစ်တပ် OR စစ်ကောင်စီ'], ['cu', 'es', 'US', 'Cuba (Guantánamo OR militar OR ataque OR portaaviones OR bloqueo)'], ['ht', 'fr', 'FR', 'Haïti (gangs OR police OR attaque OR "Viv Ansanm" OR soldats)'],
   ['cu', 'es', 'MX', '"La Habana" (explosiones OR bombardeo OR ataque OR astillero OR heridos)'], ['cu', 'en', 'US', 'Cuba (strike OR military OR Guantanamo OR Navy OR blockade)'], ['mm', 'en', 'US', 'Myanmar (junta OR airstrike OR "Arakan Army" OR resistance OR troops)'], ['ht', 'en', 'US', 'Haiti (gangs OR police OR "Gang Suppression Force" OR attack)'], ['sd', 'en', 'US', 'Sudan (RSF OR army OR drone OR Darfur OR Kordofan OR Gedaref)'], ['ye', 'en', 'US', 'Yemen (Houthi OR airstrike OR Taiz OR Marib OR Hodeidah)']];
 // Kriegsbezug: Wortteile je Sprache. Mindestens eines muss vorkommen, keines aus NEIN.
 export const JA = {
@@ -89,23 +107,23 @@ export const JA = {
   ar: /قصف|غار[ةا]|هجوم|هجمات|قتل|قتيل|مقتل|شهيد|شهداء|استشهاد|جرح|اصاب|إصاب|اشتباك|معار[ك]|مسيّ?ر[ةا]|صاروخ|صواريخ|توغل|سيطر|انفجار|استهداف|نزوح|حصار|جبه[ةا]|مليشيا|ميليشيا|الجيش|هدنة|وقف إطلاق|عبوة|قوات|الحوثي|الدعم السريع|الاحتلال|كمين|اغتيال|طيران/,
   he: /תקיפ|תקף|תקפ|הותקפ|נהרג|נפצע|פצוע|הרוג|רקט|טיל|כטב|רחפן|צה"ל|צה״ל|חיסול|חוסל|פיגוע|אזעק|ירי\b|לוחמ|לוחם|מחבל|חמאס|חיזבאללה|חות'|פלוגה|גולני|הפסקת האש|חטיב/,
   fa: /حمله|حملات|موشک|پهپاد|کشته|شهید|شهادت|زخمی|انفجار|جنگ|ارتش|سپاه|بمباران|پدافند|تنگه|نظامی|آتش‌?بس|اسرائیل|صهیونیست|حوثی|انصارالله|حزب‌?الله|حماس/,
-  my: /တိုက်ပွဲ|လေကြောင်း|ဗုံး|သေဆုံး|ဒဏ်ရာ|စစ်တပ်|စစ်ကောင်စီ|သိမ်း|တိုက်ခိုက်|လက်နက်ကြီး|မိုင်း|ဒရုန်း|တပ်ဖွဲ့|ရက္ခိုင့်တပ်တော်|\bAA\b|\bKIA\b|\bPDF\b|\bTNLA\b|\bMNDAA\b|\bKNLA\b|စစ်ဘေး|စစ်ရှောင်/,
+  my: /တိုက်ပွဲ|လေကြောင်း|လေယာဉ်|ထိုးစစ်|စစ်ကြောင်း|စစ်ဆင်ရေး|ကျဆုံး|သေဆုံ|သတ်ဖြတ်|ပစ်ခတ်|ပစ်သတ်|ပေါက်ကွဲ|ဖမ်းဆီး|စခန်း|စစ်သား|စစ်မှုထမ်း|အပစ်|ငြိမ်းချမ်းရေး|ထွက်ပြေး|စစ်အုပ်စု|စစ်ကော်မရှင်|အကြမ်းဖက်|တော်လှန်ရေး|တပ်ရင်း|တပ်စွဲ|စစ်သင်္ဘော|\bKNDF\b|\bKNU\b|\bNUG\b|\bCNF\b|\bSAC\b|ဗုံး|သေဆုံး|ဒဏ်ရာ|စစ်တပ်|စစ်ကောင်စီ|သိမ်း|တိုက်ခိုက်|လက်နက်ကြီး|မိုင်း|ဒရုန်း|တပ်ဖွဲ့|ရက္ခိုင့်တပ်တော်|\bAA\b|\bKIA\b|\bPDF\b|\bTNLA\b|\bMNDAA\b|\bKNLA\b|စစ်ဘေး|စစ်ရှောင်/,
   es: /\bmilitar|ataque|invasi[óo]n|portaaviones|buque|destructor|aviones?\b|\bdrone?s?\b|marines|guant[áa]namo|bloqueo|sancion|apag[óo]n|d[ée]ficit|\bMW\b|petrolero|tanquero|combustible|soldad|tropas|defensa|guerra|amenaza|pent[áa]gono|comando sur|misil|protesta|detenid|fuerzas armadas|\bFAR\b|Rubio|Trump|Hegseth/i,
   fr: /\bgangs?\b|bandits?|viv ansanm|\bpnh\b|\bpolic|attaque|assaut|tu[ée]e?s?\b|mort|bless|kidnapp|enl[èe]vement|drones?\b|\bgsf\b|\bfrg\b|force de r[ée]pression|d[ée]plac[ée]s|incendi|soldats?|militaires?|op[ée]ration|affrontement|\bballes?\b|massacre|arm[ée]s?\b|fusillade|insécurité|salvador/i,
   en: /attack|air ?strike|\bstrikes?\b|\bkill|\bdead\b|shell|clash|captur|seiz|\bdrone|missile|troops|soldier|militia|junta|\bgangs?\b|police|\bRSF\b|\barmy\b|offensive|ceasefire|displac|siege|bomb|ambush|wounded|injur|artiller|frontline|massacre|ballistic|terrorist|IDF|Hezbollah|Hamas|kidnap|airport/i };
 export const NEIN = /نمایشگاه|معرض (?:الكتاب|فني|للصور)|новини компаній|магазин|кав'ярн|іграшк|приговор|засуд[иж]|штраф|مدرب|مسنة|ابن عمه|خلاف عائلي|fraude|tormenta|hurac[áa]n|actriz|cantante|influencer|loter[íi]a|футбол|хоке|чемпіонат|матч|серіал|гороскоп|рецепт|курс долара|футболист|чемпионат|гороскоп|الدوري|مباراة|منتخب|كأس|الزمالك|الأهلي|ميسي|رونالدو|سعر الدولار|كورونا|כדורגל|ליגת|מכבי|הפועל תל|אירוויזיון|תאונת דרכים|קורקינט|فوتبال|سپاهان|نویدکیا|باشگاه|لیگ برتر|پرسپولیس|استقلال|سینما|بورس|ဘောလုံး|béisbol|Serie Nacional|telenovela|hor[óo]scopo|receta|f[úu]tbol|football|championnat|match|musique|concert|recipe|box office|premier league|Bitcoin|онлайн$|главное к|дайджест|\bДТП\b|аварі[яїю]|авари[яию] на|תאונ[הת]|حادث سير|حوادث مرور|accidente de tr[áa]nsito|accident de la route/i;
 // Länder für die Ortssuche je Karte
-export const LAND = { ua: ['UA', 'RU'], sd: ['SD'], ye: ['YE', 'SA'], mm: ['MM'], me: ['PS', 'LB', 'IL', 'SY', 'IR', 'IQ', 'JO'], cu: ['CU'], ht: ['HT'] };
+export const LAND = { ua: ['UA', 'RU'], sd: ['SD', 'ET'], ye: ['YE', 'SA'], mm: ['MM'], me: ['PS', 'LB', 'IL', 'SY', 'IR', 'IQ', 'JO'], cu: ['CU'], ht: ['HT'] };
 // Gehört die Schlagzeile zu diesem Konflikt? Text oder Anriss muss ihn nennen, sonst zählt nur ein erkannter Ort.
 export const THEMA = {
   ua: /укра[їи]н|\bзсу\b|\bвсу\b|росі[йя]|росси|\bрф\b|окупант|оккупант|крим|крым|донбас|донеч|луган|курськ|курск|б[єе]лгород|ки[єе]в|київ|генштаб|шахед|\bппо\b|\bпво\b|азов|запор[іо]|херсон|харк|харьк|одес|дніпр|днепр/i,
   sd: /سودان|الدعم السريع|دارفور|كردفان|خرطوم|الفاشر|البرهان|حميدتي|الأبيض|كسلا|القضارف|بورتسودان|الجيش|Sudan|RSF|Darfur|Kordofan|Khartoum|Fasher|SAF\b/i,
   ye: /يمن|حوثي|صنعاء|عدن|مأرب|تعز|حضرموت|الحديدة|شبوة|أبين|الضالع|لحج|صعدة|حجة|البيضاء|الانتقالي|القوات المسلحة|السعودي/i,
-  mm: /စစ်ကောင်စီ|စစ်တပ်|ရက္ခိုင်|အာရက္ခ|\bAA\b|\bKIA\b|\bPDF\b|\bTNLA\b|\bMNDAA\b|\bKNLA\b|\bKNU\b|စစ်ရှောင်|စစ်ဘေး|လေကြောင်း|Myanmar|junta|Rakhine|Arakan|Karen|Kachin|\bShan\b|\bChin\b|Kayah|Karenni|Sagaing|Mandalay|resistance|regime/i,
+  mm: /စစ်ကောင်စီ|စစ်တပ်|စစ်အုပ်စု|စစ်ကော်မရှင်|စစ်ကြောင်း|စစ်သား|စစ်မှုထမ်း|တိုက်ပွဲ|ထိုးစစ်|ရခိုင်|ကချင်|ကရင်|ကယား|ချင်း|ရှမ်း|မွန်|စစ်ကိုင်း|မန္တလေး|မကွေး|ပဲခူး|တနင်္သာရီ|မြန်မာ|ငြိမ်းချမ်းရေး|တော်လှန်ရေး|\bKNDF\b|\bNUG\b|\bCNF\b|\bSAC\b|ရက္ခိုင်|အာရက္ခ|\bAA\b|\bKIA\b|\bPDF\b|\bTNLA\b|\bMNDAA\b|\bKNLA\b|\bKNU\b|စစ်ရှောင်|စစ်ဘေး|လေကြောင်း|Myanmar|junta|Rakhine|Arakan|Karen|Kachin|\bShan\b|\bChin\b|Kayah|Karenni|Sagaing|Mandalay|Magw[ae]y|Bago|Tanintharyi|resistance|regime|Tatmadaw|Min Aung Hlaing|Naypyi|Yangon|\bKNU\b|\bNUG\b/i,
   me: /ישראל|צה"ל|צה״ל|חמאס|חיזבאללה|איראן|עזה|לבנון|סוריה|חות'|שומרון|חברון|ג'נין|מחבל|טיל|כטב|غزة|غزّ|لبنان|سوري|إسرائيل|اسرائيل|الاحتلال|إيران|ايران|العراق|حزب الله|حماس|القدس|الضفة|الخليل|جنين|نابلس|رفح|هرمز|ایران|اسرائیل|صهیونیست|آمریکا|لبنان|غزه|سوریه|عراق|سپاه|پدافند|IDF|Israel|Gaza|Hezbollah|Hamas|Lebanon|Iran|Syria|terror/i,
   cu: /\bcuba|cuban|habana|guant[áa]namo|d[íi]az-canel|\bUNE\b|r[ée]gimen|la isla/i,
   ht: /ha[ïi]ti|port-au-prince|\bPNH\b|viv ansanm|\bgangs?\b|artibonite|\bGSF\b|\bFRG\b|cit[ée] soleil|delmas|carrefour|croix-des-bouquets|p[ée]tion|kenscoff|salvador|bandits/i };
-export const FREMD = { ua: /нігер|нигери|судан|газ[аіи]\b|ізраїл|израил|іран|ем[её]н|єм[еі]н|хусит|гаїт|м'янм|мьянм|австрал|болів|болив|сирі[йяї]|сири[ийя]|ливан|ліван/i, sd: /أوكراني|غزة|لبنان|إيران|سوريا|اليمن|كوبا|\bCuba\b|^(?!.*(?:RSF|الدعم السريع|Rapid Support|الخرطوم|Khartoum|Burhan|البرهان)).*(?:South Sudan|جنوب السودان|Soudan du Sud)/, ye: /أوكراني|السودان|غزة(?!.*حوثي)|أفغانستان|كوبا/, mm: /ယူကရိန်း|ရုရှား|အီရန်|အစ္စရေး|ဂါဇာ|ကွန်ဂို|ဘရာဇီး|ကျူးဘား|ဗင်နီဇွဲလား|Thailand's|Bangladesh's/, me: /אוקראינ|רוסי[הת]|דרבי|مخدرات|أوكراني|السودان|باكستان|أفغانستان|اوکراین|ونزوئلا|كوبا|هافانا|קובה|הוואנה|کوبا|هاوانا|\bCuba\b/, cu: /netanyahu|ucrania|gaza|sud[áa]n|nigeria/i, ht: /tchad|nig[ée]ria|mali\b|boko|gaza|ukrain|liban|r[ée]publique d[ée]mocratique|congo/i };
+export const FREMD = { ua: /нігер|нигери|судан|газ[аіи]\b|ізраїл|израил|іран|ем[её]н|єм[еі]н|хусит|гаїт|м'янм|мьянм|австрал|болів|болив|сирі[йяї]|сири[ийя]|ливан|ліван/i, sd: /أوكراني|غزة|لبنان|إيران|سوريا|اليمن|كوبا|\bCuba\b|^(?!.*(?:RSF|الدعم السريع|Rapid Support|الخرطوم|Khartoum|Burhan|البرهان)).*(?:South Sudan|جنوب السودان|Soudan du Sud)/, ye: /أوكراني|السودان|غزة(?!.*حوثي)|أفغانستان|كوبا/, mm: /ယူကရိန်း|ရုရှား|အီရန်|အစ္စရေး|ဂါဇာ|ကွန်ဂို|ဘရာဇီး|ကျူးဘား|ဗင်နီဇွဲလား|Thailand's|Bangladesh's/, me: /אוקראינ|רוסי[הת]|דרבי|مخدرات|أوكراني|السودان|باكستان|أفغانستان|اوکراین|ونزوئلا|كوبا|هافانا|קובה|הוואנה|کوبا|هاوانا|\bCuba\b/, cu: /netanyahu|ucrania|gaza|sud[áa]n|nigeria/i, ht: /\bcuba\b|havan[ae]|tchad|nig[ée]ria|mali\b|boko|gaza|ukrain|liban|r[ée]publique d[ée]mocratique|congo/i };
 
 // Kanäle mit vielen Kurzmeldungen: nur Ergebnisse, keine laufenden Alarme
 export const NURMIT = { luftwaffe: /збит|подавлен|знешкоджен|влучан/i, genstab: /втрат|зіткнен|уражен|удар по|знищен/i, rumod: /освобо|поражен|уничтож|сбит|удар/i, idf: /struck|strike|eliminat|kill|intercept|operat/i };
