@@ -39,21 +39,8 @@ mm|rfa|my|https://www.rfa.org/burmese/rss2.xml|Radio Free Asia|
 mm|bbcmy|my|https://feeds.bbci.co.uk/burmese/rss.xml|BBC Birma|
 mm|kachin|en|https://kachinnews.com/feed/|Kachin News Group|
 mm|karen|en|https://karennews.org/feed/|Karen News|
-mm|mizzima|my|https://www.mizzimaburmese.com/rss.xml|Mizzima|
-mm|mizzimaen|en|https://eng.mizzima.com/rss.xml|Mizzima|
-mm|bni|my|https://www.bnionline.net/mm/rss.xml|BNI|
-mm|bnien|en|https://www.bnionline.net/en/rss.xml|BNI|
-mm|khitthit|my|https://yktnews.com/feed/|Khit Thit Media|
-mm|narinjara|my|https://www.narinjara.com/feed|Narinjara|
-mm|dmg|my|https://burmese.dmediag.com/rss|DMG|
-mm|dmgen|en|https://www.dmediag.com/rss|DMG|
 mm|monnews|my|https://monnews.org/feed/|Mon News Agency|
-mm|kantarawaddy|my|https://ktnews.org/feed/|Kantarawaddy Times|
-mm|moemaka|my|https://moemaka.net/feed|MoeMaKa|
 mm|moemakaen|en|https://moemaka.net/eng/feed|MoeMaKa|
-mm|voa|my|https://burmese.voanews.com/api/|VOA Birma|US-finanziert
-mm|frontier|en|https://www.frontiermyanmar.net/en/feed/|Frontier Myanmar|
-mm|peace|en|https://mmpeacemonitor.org/feed/|Myanmar Peace Monitor|
 mm|gnlm|en|https://www.gnlm.com.mm/feed/|Global New Light of Myanmar|Staatszeitung der Militärregierung
 mm|kicnews|my|https://kicnews.org/feed/|KIC|
 mm|shanen|en|https://english.shannews.org/feed|Shan News|
@@ -99,7 +86,7 @@ ht|vantbef|fr|https://vantbefinfo.com/feed/|Vant Bèf Info|
 ht|juno7|fr|https://www.juno7.ht/feed/|Juno7|`.split('\n').map(z => { const [k, id, l, u, n, p] = z.split('|'); return { k, id, l, u, n, p }; });
 // Schlagzeilen aus Google News je Karte, in der Landessprache
 export const GNEWS = [['ua', 'uk', 'UA', 'ракетний удар OR дрони OR фронт'], ['sd', 'ar', 'EG', 'السودان (الدعم السريع OR الجيش OR غارة OR مسيرة)'], ['ye', 'ar', 'EG', 'اليمن (الحوثي OR غارة OR جبهة OR تعز OR مأرب)'], ['me', 'ar', 'EG', '(غزة OR لبنان OR سوريا) (غارة OR قصف OR توغل)'], ['mm', 'my', 'MM', 'တိုက်ပွဲ OR လေကြောင်း OR စစ်တပ် OR စစ်ကောင်စီ'], ['cu', 'es', 'US', 'Cuba (Guantánamo OR militar OR ataque OR portaaviones OR bloqueo)'], ['ht', 'fr', 'FR', 'Haïti (gangs OR police OR attaque OR "Viv Ansanm" OR soldats)'],
-  ['cu', 'es', 'MX', '"La Habana" (explosiones OR bombardeo OR ataque OR astillero OR heridos)'], ['cu', 'en', 'US', 'Cuba (strike OR military OR Guantanamo OR Navy OR blockade)'], ['mm', 'en', 'US', 'Myanmar (junta OR airstrike OR "Arakan Army" OR resistance OR troops)'], ['ht', 'en', 'US', 'Haiti (gangs OR police OR "Gang Suppression Force" OR attack)'], ['sd', 'en', 'US', 'Sudan (RSF OR army OR drone OR Darfur OR Kordofan OR Gedaref)'], ['ye', 'en', 'US', 'Yemen (Houthi OR airstrike OR Taiz OR Marib OR Hodeidah)']];
+  ['cu', 'es', 'MX', '"La Habana" (explosiones OR bombardeo OR ataque OR astillero OR heridos)'], ['cu', 'en', 'US', 'Cuba (strike OR military OR Guantanamo OR Navy OR blockade)'], ['mm', 'en', 'US', 'Myanmar (junta OR airstrike OR "Arakan Army" OR resistance OR troops)'], ['mm', 'en', 'US', '(site:eng.mizzima.com OR site:bnionline.net OR site:dmediag.com OR site:kachinnews.com OR site:frontiermyanmar.net OR site:narinjara.com) (junta OR military OR army OR attack OR villagers OR troops)'], ['mm', 'my', 'US', '(site:mizzimaburmese.com OR site:burmese.dmediag.com OR site:yktnews.com OR site:burmese.narinjara.com OR site:burmese.voanews.com)'], ['ht', 'en', 'US', 'Haiti (gangs OR police OR "Gang Suppression Force" OR attack)'], ['sd', 'en', 'US', 'Sudan (RSF OR army OR drone OR Darfur OR Kordofan OR Gedaref)'], ['ye', 'en', 'US', 'Yemen (Houthi OR airstrike OR Taiz OR Marib OR Hodeidah)']];
 // Kriegsbezug: Wortteile je Sprache. Mindestens eines muss vorkommen, keines aus NEIN.
 export const JA = {
   uk: /атак|удар|обстріл|загин|поранен|дрон|бпла|шахед|ракет|наступ|фронт|штурм|вибух|\bппо\b|окуп|звільнен|деокуп|зіткнен|бойов|\bбо[їя]х?\b|прилі?т|збит|збил|підрив|евакуац|блекаут|знеструм|полон|генштаб|армі|військ/i,

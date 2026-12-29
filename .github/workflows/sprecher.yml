@@ -8,6 +8,9 @@ on:
       minuten:
         description: Höchstdauer der Aufnahme je Rechner in Minuten
         default: '20'
+      folge:
+        description: Morgenausgabe sofort bauen (1)
+        default: ''
   push:
     branches: [main]
     paths:
@@ -17,6 +20,7 @@ on:
       - '.github/workflows/sprecher.yml'
 permissions:
   contents: write
+  pages: write
 concurrency: sprecher
 env:
   DATEN: ${{ github.workspace }}/d/
@@ -115,3 +119,36 @@ jobs:
           cd ton && rm -rf .git && git init -q -b ton && git config user.name "Karten-Automat" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -qm "Aufnahmen $(date -u +'%F %H:%M') UTC"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ton
+  folge:
+    # Morgenausgabe: einmal am Tag ab 5 Uhr deutscher Zeit aus den fertigen Aufnahmen
+    needs: [plan, speichern]
+    if: always() && needs.plan.result == 'success' && needs.speichern.result != 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Folge bauen
+        id: f
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IMMER: ${{ inputs.folge }}
+        run: |
+          mkdir -p d ton
+          git fetch -q origin daten && git archive FETCH_HEAD | tar -x -C d
+          git fetch -q origin ton && git archive FETCH_HEAD | tar -x -C ton
+          which ffmpeg > /dev/null || (sudo apt-get update -qq && sudo apt-get install -yqq --no-install-recommends ffmpeg > /dev/null)
+          node werkzeug/folge.mjs
+      - name: Verzeichnis der Folgen auf die Webseite
+        if: steps.f.outputs.neu == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "Karten-Automat" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add podcast.xml folgen.json && git commit -qm "Morgenausgabe $(date -u +%F)"
+          git push -q origin HEAD:main || (git pull -q --rebase origin main && git push -q origin HEAD:main)
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" > /dev/null || echo "Seite wird später neu gebaut"

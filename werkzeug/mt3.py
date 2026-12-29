@@ -6,7 +6,7 @@ BAU='b12986'; SHA='bfd3da4c02d8ef0df39c4a136a91c8f407f30076fa204a8ad743d27f64c06
 def sag(*a): print(f'[{time.time()-START:6.0f}s]',*a,flush=True)
 def hol(u,d=None,frist=120):
     with urllib.request.urlopen(urllib.request.Request(u,data=d,headers={'User-Agent':'conflict-map','Content-Type':'application/json'}),timeout=frist) as r: return r.read()
-E=json.load(open(EIN,encoding='utf8')) if os.path.exists(EIN) else []; A={}
+E=json.load(open(EIN,encoding='utf8')) if os.path.exists(EIN) else []; E=E[int(os.environ.get('TEIL') or 0)::int(os.environ.get('TEILE') or 1)]; A={} # auf mehrere Rechner verteilt
 def leg(): json.dump(A,open(AUS,'w',encoding='utf8'),ensure_ascii=False)
 leg()
 if not E: print('nichts zu klären'); sys.exit()

@@ -29,6 +29,7 @@ Woronesch=Voronezh
 Brjansk=Bryansk
 Rostow am Don=Rostov-on-Don|Rostow-am-Don|Rostow-on-Don
 Sewastopol=Sevastopol
+Mokka=Al-Makha|al-Makha|Al Makha|Mokha|Al-Mokha|al-Mokha|Mocha
 Tais=Taiz|Taizz|Ta['’ʿ]iz+|Taïz|Ta['’]?ez
 Sanaa=San['’ʿʽ]a+|San['’]?a['’ʿʽ]a?
 Marib=Ma['’ʿ]rib|Maarib|Mareb
@@ -65,9 +66,9 @@ Aleppo=Halab
 Rangun=Yangon
 Naypyidaw=Nay Pyi Taw|Naypyitaw|Naypyidaw
 Sittwe=Sittway
-Rakhaing=Rakhine|Arakan-Staat
+Rakhine=Rakhaing|Arakan-Staat
 Havanna=La Habana|Havana(?! Times)
 Guantánamo=Guantanamo
 Port-au-Prince=Port au Prince`.split('\n').map(z => { const i = z.indexOf('='), n = z.slice(0, i), f = z.slice(i + 1); return [n, new RegExp('(?<![\\p{L}\\p{N}’\'-])(?:' + f + ')(?=(?:s|er|ern|ers)?(?![\\p{L}\\p{N}]))', 'gu')]; });
-export const namen = s => { if (!s) return s; for (const [n, r] of L) s = s.replace(r, n); return s.replace(/Kyjiwer(?=\p{L})/gu, 'Kyjiwer '); };
+export const namen = s => { if (!s) return s; for (const [n, r] of L) s = s.replace(r, n); return s.replace(/Kyjiwer(?=\p{L})/gu, 'Kyjiwer ').replace(/(?<!\p{L})(Tais|Tyros)s(?!\p{L})/gu, '$1’'); };
 export const NAMEN = L;

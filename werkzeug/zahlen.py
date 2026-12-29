@@ -77,7 +77,11 @@ def see():
     def frag(d,w,fe):
         A=[]
         for o in range(0,40000,1000):
-            q=json.loads(hol(f'{B}{d}/FeatureServer/0/query?'+urllib.parse.urlencode({'where':w,'outFields':fe,'orderByFields':'date','resultOffset':o,'resultRecordCount':1000,'returnGeometry':'false','f':'json'}))); L=[x['attributes'] for x in q['features']]; A+=L
+            for i in range(5): # Der Dienst begrenzt die Abfragen je Minute für alle zusammen
+                q=json.loads(hol(f'{B}{d}/FeatureServer/0/query?'+urllib.parse.urlencode({'where':w,'outFields':fe,'orderByFields':'date','resultOffset':o,'resultRecordCount':1000,'returnGeometry':'false','f':'json'})))
+                if q.get('error',{}).get('code')!=429 or i==4: break
+                time.sleep(35)
+            L=[x['attributes'] for x in q['features']]; A+=L
             if len(L)<1000: return A
         return A
     N={'Strait of Hormuz':'hormus','Bab el-Mandeb Strait':'mandeb','Suez Canal':'suez','Kerch Strait':'kertsch','Windward Passage':'windward','Yucatan Channel':'yucatan'}; X={}

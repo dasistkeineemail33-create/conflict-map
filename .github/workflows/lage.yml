@@ -9,7 +9,7 @@ on:
         default: '60'
       minuten:
         description: Höchstdauer der dritten Übersetzung in Minuten
-        default: '18'
+        default: '13'
   push:
     branches: [main]
     paths:
@@ -18,7 +18,6 @@ on:
       - '.github/workflows/lage.yml'
 permissions:
   contents: write
-  actions: read
 concurrency: lage
 jobs:
   lage:
@@ -52,7 +51,9 @@ jobs:
           python3 -m pip install -q --break-system-packages ctranslate2 sentencepiece huggingface_hub python-calamine
           test -s /tmp/gaz/gaz.json.gz || python3 werkzeug/gaz.py /tmp/gaz/gaz.json.gz
       - name: Zahlen, Gebiete, Warnungen
-        run: python3 werkzeug/zahlen.py
+        run: |
+          python3 werkzeug/zahlen.py
+          python3 werkzeug/mensch.py || true
       - name: Meldungen sammeln
         run: |
           node werkzeug/texte.mjs sammeln
@@ -72,42 +73,85 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
       # Zweiter Durchgang: Ein drittes, größeres Sprachmodell klärt, wo sich die beiden kleinen widersprechen. Bis dahin steht der erste Stand schon online.
-      # Das Modell (4,7 GB) liegt als Artefakt im eigenen Repository, damit es nicht jede Stunde neu von Hugging Face geladen wird.
-      - name: Drittes Modell suchen
-        id: m3
+      - name: Zweifelsfälle auswählen, Artikel nachlesen
+        id: z
         continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: echo "lauf=$(gh api 'repos/${{ github.repository }}/actions/artifacts?name=schiedsrichter-1&per_page=5' --jq '[.artifacts[]|select(.expired|not)][0].workflow_run.id // empty')" >> "$GITHUB_OUTPUT"
-      - uses: actions/download-artifact@v4
-        if: steps.m3.outputs.lauf != ''
-        continue-on-error: true
-        with:
-          name: schiedsrichter-1
-          path: /tmp/llm/modelle
-          run-id: ${{ steps.m3.outputs.lauf }}
-          github-token: ${{ github.token }}
-      - name: Zweifelsfälle klären, Orte nachlesen
-        id: klaeren
-        continue-on-error: true
-        timeout-minutes: 40
-        env:
-          MINUTEN: ${{ inputs.minuten || '18' }}
+        timeout-minutes: 8
         run: |
           node --max-old-space-size=6000 werkzeug/lage.mjs zweifel
-          python3 werkzeug/mt3.py /tmp/c-ein.json /tmp/c-aus.json
-          node --max-old-space-size=6000 werkzeug/lage.mjs bauen 2
-          ls /tmp/llm/modelle/*.gguf > /dev/null && echo "da=1" >> "$GITHUB_OUTPUT"
+          mkdir -p /tmp/z && cp /tmp/c-ein.json /tmp/text-aus.json /tmp/z/
+          echo "n=$(python3 -c "import json;print(len(json.load(open('/tmp/c-ein.json'))))")" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
-        if: steps.m3.outputs.lauf == '' && steps.klaeren.outputs.da == '1'
-        continue-on-error: true
+        if: steps.z.outcome == 'success'
         with:
-          name: schiedsrichter-1
-          path: /tmp/llm/modelle
-          retention-days: 60
-          compression-level: 0
+          name: zweifel
+          path: /tmp/z/
+          retention-days: 1
+    outputs:
+      n: ${{ steps.z.outputs.n }}
+  klaeren:
+    needs: lage
+    if: needs.lage.outputs.n != '' && needs.lage.outputs.n != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        teil: [0, 1, 2, 3]
+    env:
+      HF_HOME: /tmp/hf
+      TEIL: ${{ matrix.teil }}
+      TEILE: 4
+      MINUTEN: ${{ inputs.minuten || '13' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: zweifel
+          path: /tmp/z
+      - name: Mit dem dritten Modell übersetzen
+        run: python3 werkzeug/mt3.py /tmp/z/c-ein.json /tmp/c-aus-${{ matrix.teil }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geklaert-${{ matrix.teil }}
+          path: /tmp/c-aus-${{ matrix.teil }}.json
+          retention-days: 1
+  zusammenfuehren:
+    needs: [lage, klaeren]
+    if: always() && needs.lage.result == 'success' && needs.klaeren.result != 'cancelled' && needs.klaeren.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DATEN: ${{ github.workspace }}/d/
+      TMP_L: /tmp/k/
+      GAZ: /tmp/gaz/gaz.json.gz
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Stand des ersten Durchgangs holen
+        run: |
+          mkdir -p d /tmp/gaz /tmp/k && git fetch -q origin daten && git archive FETCH_HEAD | tar -x -C d
+          date -u +monat=%Y-%m >> "$GITHUB_ENV"
+      - uses: actions/cache/restore@v4
+        with:
+          path: /tmp/gaz
+          key: gaz-${{ env.monat }}-3
+      - uses: actions/download-artifact@v4
+        with:
+          name: zweifel
+          path: /tmp/k
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: geklaert-*
+          path: /tmp/k
+          merge-multiple: true
+      - name: Prüfen und zusammenfassen
+        run: |
+          test -s /tmp/gaz/gaz.json.gz || python3 werkzeug/gaz.py /tmp/gaz/gaz.json.gz
+          node --max-old-space-size=6000 werkzeug/lage.mjs bauen 2
       - name: Speichern nach dem zweiten Durchgang
-        if: steps.klaeren.outcome == 'success'
         run: bash werkzeug/speichern.sh
         env:
           GH_TOKEN: ${{ github.token }}

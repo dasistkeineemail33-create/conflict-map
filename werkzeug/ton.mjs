@@ -6,7 +6,7 @@ if (process.argv[2] === 'laut') { for await (const z of r('node:readline').creat
 const lies = (f, a) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return a; } }, heute = Math.floor(Date.now() / 864e5), jetzt = Date.now();
 const B = new Map(), nimm = (z, p) => { const a = B.get(z.id); if (!a) B.set(z.id, { id: z.id, t: z.t, p }); else a.p = Math.min(a.p, p); };
 // Rang: zuerst Anfang und Ende, dann je Karte die drei wichtigsten Meldungen eines Tages, dann die vierte und fünfte, dann weitere bis zwölf
-nimm(S.zl(S.AUF), 0); nimm(S.zl(S.ZU), 0);
+nimm(S.zl(S.AUF), 0); nimm(S.zl(S.ZU), 0); { const { vorspann, abspann } = await import('./ausgabe.mjs'); nimm(vorspann(S, heute), 1); nimm(vorspann(S, heute + 1), 1); nimm(abspann(S), 1); } // Anfang und Ende der Morgenausgabe, auch schon für morgen
 for (const k of S.K) { const a = lies(`${D}neu-${k}.json`, null), b = lies(`${D}tage-${k}.json`, null), E = { hand: H[k] || [], auto: [...(a?.m || []), ...Object.values(b?.t || {}).flat()] };
   for (const [je, alle, grund] of [[3, false, 10], [5, false, 20], [12, true, 40]]) { let d0 = null; const L = S.auswahl(k, E, { heute, je, alle }); if (alle) L.sort((x, y) => y.d - x.d || y.p - x.p); L.forEach(e => { const p = grund + Math.min(4, heute - e.d); for (const z of S.zeilen(e)) nimm(z, p); if (e.d !== d0) { nimm(S.kopf(k, e.d, d0 === null), p - .5); d0 = e.d; } }); } }
 const alt = lies(T + 'ton.json', { t: {}, n: {} }), da = id => alt.t?.[id] && fs.existsSync(T + id + '.mp3');
