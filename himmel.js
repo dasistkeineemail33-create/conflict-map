@@ -45,7 +45,7 @@
   function mal() { lg?.remove(); lg = null; if (!an || !jung() || !amEnde()) return; const X = [], C = Core, ll = p => p.split(' ').map(C.dec).map(r => r.map(([x, y]) => [y, x])), D = H.teile().D, f = (a, st, t) => { const c = `var(--al${st})`; for (const p of a[2]) X.push(L.polygon(ll(p), { color: c, weight: 1.6, opacity: .95, fillColor: c, fillOpacity: st === 'r' ? .2 : .14, interactive: false, className: 'almf' })); };
     for (const o of AL.O) for (const g of o.G) { if (g.a) f(g.a, g.st); else if (g.ganz) D.ua.filter(a => a[1] === o.n).forEach(a => f(a, g.st)); else { const t = orte(g); if (t) X.push(L.circleMarker([t[2], t[3]], { radius: 7, color: `var(--al${g.st})`, weight: 3, fill: false, interactive: false })); } } if (X.length) lg = L.layerGroup(X).addTo(H.map); }
   knopf.onclick = () => { an = an ? 0 : 1; store.set('alm', an); zeig(); };
-  let d1 = null; setInterval(() => { if (d1 !== H.S.day) { d1 = H.S.day; mal(); } }, 1200); const los = () => { if (!document.hidden && !$('app').classList.contains('weg')) hol(); };
+  let d1 = null, d0 = true, vers = 0; setInterval(() => { const off = $('app').classList.contains('weg'); if (off !== d0) { d0 = off; vers = 0; } if (!off && !AL && !laed && vers < 6) { vers++; hol(); } if (d1 !== H.S.day) { d1 = H.S.day; mal(); } }, 1200); const los = () => { if (!document.hidden && !$('app').classList.contains('weg')) hol(); };
   setTimeout(los, 2500); setInterval(los, 18e4); addEventListener('lage:netz', los); addEventListener('mehr:ablage', los); document.addEventListener('visibilitychange', () => { if (!document.hidden && (!AL || Date.now() - AL.z > 3e5)) los(); });
   window.Himmel = { get AL() { return AL; }, lies };
 })();

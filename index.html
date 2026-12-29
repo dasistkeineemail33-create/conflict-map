@@ -269,6 +269,6 @@ details{border-top:1px solid var(--line);padding:11px 0}summary{cursor:pointer;f
 </div>
 <span id="probe" hidden></span>
 
-<script>(()=>{const L=["leaflet.js","core.js","ereignisse.js","data.js","infra.js","anlagen.js","app.js","sprech.js","hand.js","mehr.js","zahl.js","wiki.js","verband.js","kuba.js","haiti.js","welt.js","werkzeug.js","start.js","worum.js","plus.js","himmel.js","deepstate.js","sprecher.js"],los=()=>{for(const s of L){const e=document.createElement('script');e.src=s;e.async=false;e.onerror=()=>{const p=document.getElementById('st-stand');if(p)p.textContent='Ein Programmteil ließ sich nicht laden. Bitte die Seite neu öffnen.'};document.body.append(e)}};requestAnimationFrame(()=>setTimeout(los,40));setTimeout(()=>{if(!document.querySelector('script[src="leaflet.js"]'))los()},1500)})()</script>
+<script>(()=>{const L=["leaflet.js","core.js","ereignisse.js","data.js","infra.js","anlagen.js","app.js","sprech.js","hand.js","mehr.js","zahl.js","wiki.js","verband.js","kuba.js","haiti.js","welt.js","werkzeug.js","start.js","worum.js","plus.js","himmel.js","deepstate.js","sprecher.js"],los=()=>{if(L.da)return;L.da=1;for(const s of L){const e=document.createElement('script');e.src=s;e.async=false;e.onerror=()=>{const p=document.getElementById('st-stand');if(p)p.textContent='Ein Programmteil ließ sich nicht laden. Bitte die Seite neu öffnen.'};document.body.append(e)}};requestAnimationFrame(()=>setTimeout(los,40));setTimeout(()=>{if(!document.querySelector('script[src="leaflet.js"]'))los()},1500)})()</script>
 </body>
 </html>
