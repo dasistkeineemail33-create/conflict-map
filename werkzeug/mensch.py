@@ -56,8 +56,8 @@ eb=lambda x:int(x['admin_level']) if (x.get('admin_level') or '').isdigit() else
 za=lambda x:int(float(x or 0)); a1=lambda x:x.get('admin1_name') or x.get('provider_admin1_name') or ''
 def hdx():
     A=lies('mensch.json',{}); 
-    if jetzt-A.get('z',0)<20*36e5: return
-    O={'z':jetzt,'k':A.get('k',{})}
+    if jetzt-A.get('z',0)<20*36e5 and A.get('r')==2: return
+    O={'z':jetzt,'r':2,'k':A.get('k',{})}
     for iso,k in (('sdn','sd'),('yem','ye'),('hti','ht'),('ukr','ua'),('lbn','lb'),('syr','sy'),('pse','ps')):
         E=O['k'].setdefault(k,{})
         try: P=json.loads(hol('https://data.humdata.org/api/3/action/package_show?id=hdx-hapi-'+iso))['result']['resources']
