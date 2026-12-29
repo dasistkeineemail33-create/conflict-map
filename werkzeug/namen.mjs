@@ -50,6 +50,11 @@ Gedaref=(?:[AE]l[- ])?(?:Gadarif|Gedaref|Qadarif|Gadaref|Kedarif)
 Omdurman=Umm Durman
 Gezira=(?:Al-)?Jazirah(?= Sta)|Dschasira(?=-Staat)
 Chan Yunis=Khan Y[ou]+nis|Khan Y[ou]+nes|Chan Junis|Khan Junis|Chan Younis|Khan Yūnis
+ar-Rahida=(?:[Aa][lr][- ])?Rah[ie]?dah?
+al-Hauban=(?:[Aa]l[- ])?(?:Houban|Hoban|Huban|Hawban)
+Warsan=Warzan|Worzan|Warazan
+Karisch=Karsch|Kirsh|Karish|Karsh
+Haifan=Hayfan|Heifan
 Gallabat=(?:[Aa]l[- ])?(?:Qalabat|Galabat|Kallabat|Kalabat|Qallabat|Qal’abat)
 Tubas=Tubās|Toubas
 Beit Lahia=Bayt Lahi?ya|Beit Lahi[yj]ah?|Bait Lahi[yj]?a|Beit Lahja
