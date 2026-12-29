@@ -29,7 +29,7 @@ Woronesch=Voronezh
 Brjansk=Bryansk
 Rostow am Don=Rostov-on-Don|Rostow-am-Don|Rostow-on-Don
 Sewastopol=Sevastopol
-Mokka=Al-Makha|al-Makha|Al Makha|Mokha|Al-Mokha|al-Mokha|Mocha
+Mokka=(?:[Aa]l[- ])?M[ao]kha[zs]?|(?:[Aa]l[- ])?Muk?cha|(?:[Aa]l[- ])?Mokka|Mokha|Al-Mokha|al-Mokha|Mocha
 Tais=Taiz|Taizz|Ta['’ʿ]iz+|Taïz|Ta['’]?ez
 Sanaa=San['’ʿʽ]a+|San['’]?a['’ʿʽ]a?
 Marib=Ma['’ʿ]rib|Maarib|Mareb
@@ -50,10 +50,12 @@ Gedaref=(?:[AE]l[- ])?(?:Gadarif|Gedaref|Qadarif|Gadaref|Kedarif)
 Omdurman=Umm Durman
 Gezira=(?:Al-)?Jazirah(?= Sta)|Dschasira(?=-Staat)
 Chan Yunis=Khan Y[ou]+nis|Khan Y[ou]+nes|Chan Junis|Khan Junis|Chan Younis|Khan Yūnis
-Beit Lahia=Beit Lahi[yj]ah?|Bait Lahi[yj]?a|Beit Lahja
+Gallabat=(?:[Aa]l[- ])?(?:Qalabat|Galabat|Kallabat|Kalabat|Qallabat|Qal’abat)
+Tubas=Tubās|Toubas
+Beit Lahia=Bayt Lahi?ya|Beit Lahi[yj]ah?|Bait Lahi[yj]?a|Beit Lahja
 Dschabalia=Jabal[yi]+ah?|Jabaliya|Dschabalija|Dschabalya|Jabalia
 Nuseirat=Nus[ae]+irat|Nusayrat|Al-Nuseirat|al-Nusairat
-Deir al-Balah=Deir [ea]l[- ]Balah?|Dair al-Balah
+Deir al-Balah=Dayr al[- ]Balah|Deir [ea]l[- ]Balah?|Dair al-Balah
 Dahije=Dahi[yj]?eh|Dahi[yj]eh|Dahiya|Dahi[yj]a
 Nabatäa=Nabat[iy]+[ey]*h?|Nabatija|An-Nabatija|Nabatia
 Tyros=Tyre(?=[ ,.])
@@ -70,5 +72,5 @@ Rakhine=Rakhaing|Arakan-Staat
 Havanna=La Habana|Havana(?! Times)
 Guantánamo=Guantanamo
 Port-au-Prince=Port au Prince`.split('\n').map(z => { const i = z.indexOf('='), n = z.slice(0, i), f = z.slice(i + 1); return [n, new RegExp('(?<![\\p{L}\\p{N}’\'-])(?:' + f + ')(?=(?:s|er|ern|ers)?(?![\\p{L}\\p{N}]))', 'gu')]; });
-export const namen = s => { if (!s) return s; for (const [n, r] of L) s = s.replace(r, n); return s.replace(/Kyjiwer(?=\p{L})/gu, 'Kyjiwer ').replace(/(?<!\p{L})(Tais|Tyros)s(?!\p{L})/gu, '$1’'); };
+export const namen = s => { if (!s) return s; for (const [n, r] of L) s = s.replace(r, n); return s.replace(/Kyjiwer(?=\p{L})/gu, 'Kyjiwer ').replace(/(?<!\p{L})(Tais|Tyros)s(?!\p{L})/gu, '$1’').replace(/(?<!\p{L})Umani(?!\p{L})/gu, 'Uman').replace(/(?<!\p{L})(?:(in|aus|von|mit|bei|nach|zu|gegen|für) )?C[ôo]te d[’'‘]Ivoire(?=(\s+\p{Ll})?)/gu, (_, v, w) => v ? v + ({ nach: ' die', gegen: ' die', für: ' die' }[v] ? (v === 'nach' ? '' : ' die') : ' der') + ' Elfenbeinküste' : (w ? 'Die ' : '') + 'Elfenbeinküste').replace(/(?<=\p{L} )Die Elfenbeinküste/gu, 'die Elfenbeinküste').replace(/(?<!\p{L})nach Elfenbeinküste/gu, 'in die Elfenbeinküste').replace(/(Streitkräfte|Armee|Regierung|Präsidenten?|Soldaten|Truppen) von der Elfenbeinküste/gu, '$1 der Elfenbeinküste').replace(/^(\p{Lu}[\p{L} -]{2,24}) \| (?=\p{L})/u, '$1: '); };
 export const NAMEN = L;

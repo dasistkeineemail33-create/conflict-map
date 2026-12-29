@@ -76,6 +76,9 @@ export function gegenprobe(l, t, de) { t = t.replace(/حو\s+ثي/g, 'حوثي')
   if (/[?؟]/.test(t) && !/\?/.test(de)) return 'fehlt Frage'; if (/\?/.test(de) && !/[?؟]/.test(t) && !FRAGE[s]?.test(t)) return 'dazu Frage';
   // „Kontrolle über ein Gebiet in Nord-Darfur“ ist nicht „Kontrolle über Nord-Darfur“: Die kleine Einheit darf nicht wegfallen
   if (KLEIN[s]?.test(t) && !/(?<!\p{L})(?:\p{L}*(?:gebiet|region|gegend|bezirk|kreis|distrikt|siedlung|ortschaft|stadtteil|viertel|stellung|stützpunkt|position|dorf|dörfer|stadt|städte|abschnitt|streifen|höhe|hügel|berg|teil|zone)\p{L}*|orte?s?|orten|teile[n]?|areal)(?!\p{L})/iu.test(de)) return 'fehlt Gebiet';
+  // Der iranische Monat Dej ist nicht der Dezember. نفوذ heißt bei Fahrzeugen und Soldaten „Eindringen“, nicht „Einfluss“
+  if (l === 'fa' && /فروردین|اردیبهشت|خرداد|تیر.?ماه|مرداد|شهریور|مهر.?ماه|آبان|(?<!\p{L})آذر(?!\p{L})|دی.?ماه|[۰-۹0-9]\s*دی(?!\p{L})|(?<!\p{L})بهمن|اسفند/u.test(t) && /Januar|Februar|März|April|\bMai\b|Juni|Juli|August|September|Oktober|November|Dezember/.test(de)) return 'Monat falsch';
+  if (l === 'fa' && /نفوذ/.test(t) && /خودرو|نظامی|تانک|سرباز|گشتی/.test(t) && /Einfluss/.test(de)) return 'Wort falsch';
   // „Sprecher: Aussage“: wer etwas behauptet, darf in der Übersetzung nicht verschwinden
   if (/^[^:"«„“”]{3,48}(?<!\d):\s/.test(t) && !/:|laut |sagt|zufolge|erklär|melde|teilt|bericht|gibt |gab |bestätig|warn|behaupt|nach angaben|heißt|kündig|droh|forder|ruft|räumt|spricht|nenn/i.test(de)) return 'fehlt Sprecher'; if (/,\s*[-–—]\s*\p{Lu}[\p{L}’'-]+(?:\s\p{Lu}[\p{L}’'-]+)?$/u.test(t) && !/:|laut |sagt|zufolge|erklär|melde|teilt|bericht|gibt |gab |bestätig|warn|nach angaben/i.test(de)) return 'fehlt Sprecher';
   return ''; }

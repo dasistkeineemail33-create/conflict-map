@@ -31,7 +31,7 @@ def oryx():
             if not m: continue
             w=[z(x) for x in m.groups()]; n=h[:m.start()].strip(' -–(:')
             if n.lower()==land.lower(): S=S or w
-            elif n and w[0]: K.append([n]+w)
+            elif n and w[0] and not re.match(r'(?:Total )?Losses of',n,re.I): K.append([n]+w)  # die Zwischensumme aller Panzerfahrzeuge steht zusätzlich da
         print(k,S,len(K),K[:3])
         if not S or len(K)<12 or not .9<sum(x[1] for x in K)/S[0]<1.1: raise ValueError(f'{k}: {S}, {len(K)} Gruppen, Summe {sum(x[1] for x in K)}')
         O[k]={'u':u,'s':S,'k':K}
@@ -49,6 +49,7 @@ R={'sd':'northern|Nord|19.3|29.5;khartoum|Khartum|15.8|33;redsea|Rotes Meer|19.9
 nrm=lambda s:re.sub(r'[^a-z]','',s.lower()); ORT={k:{n:x for r in v.split(';') for x in [r.split('|')] for n in x[0].split(',')} for k,v in R.items()}
 def ort(k,n):
     x=ORT[k].get(nrm(n)) or ORT[k].get(re.sub(r'(state|governorate|oblast|region)$','',nrm(n))); return x and [x[1],float(x[2]),float(x[3])]
+FEHLT=lambda n:'ohne Angabe der Region' if not n.strip() else 'teilweise besetzte Oblaste' if 'ccupied' in n else n
 def tab(res):
     L=list(csv.DictReader(io.StringIO(hol(res['download_url'] if res.get('download_url') else res['url'],240)))); return [x for x in L if not str(x.get('location_code','')).startswith('#')]
 eb=lambda x:int(x['admin_level']) if (x.get('admin_level') or '').isdigit() else 2 if x.get('admin2_code') or x.get('provider_admin2_name') else 1 if x.get('admin1_code') or x.get('provider_admin1_name') else 0
@@ -67,20 +68,20 @@ def hdx():
             try:
                 L=tab(r); U='https://data.humdata.org/dataset/hdx-hapi-'+iso
                 if was=='v':
-                    # Runden der Zählung. Es gilt die jüngste, die das ganze Land abdeckt: mindestens die Hälfte der höchsten Zahl der letzten 13 Monate
+                    # Runden der Zählung. Es gilt die jüngste, die das ganze Land abdeckt: mindestens 60 von 100 der Regionen, die eine Runde der letzten 13 Monate höchstens nennt
                     G={}
                     for x in L: G.setdefault((x.get('operation') or '',x.get('assessment_type') or '',x.get('reporting_round') or '',x['reference_period_start'][:10],x['reference_period_end'][:10]),[]).append(x)
                     M=[]
                     for g,X in G.items():
-                        e=max(eb(x) for x in X); Y=[x for x in X if eb(x)==e]; M.append((g[4],sum(za(x['population']) for x in Y),g,Y))
-                    M.sort(key=lambda m:m[0]); J=[m for m in M if m[0]>=(D.date.fromisoformat(M[-1][0])-D.timedelta(400)).isoformat()]; hi=max(m[1] for m in J); print(k,'Runden',[(m[2][0][:20],m[2][1],m[2][2],m[0],m[1]) for m in J[-6:]],'höchste',hi)
-                    b=[m for m in J if m[1]>=hi*.5][-1]; S={}
+                        e=max(eb(x) for x in X); Y=[x for x in X if eb(x)==e]; M.append((g[4],sum(za(x['population']) for x in Y),g,Y,len({a1(x) for x in Y if za(x['population'])})))
+                    M.sort(key=lambda m:m[0]); J=[m for m in M if m[0]>=(D.date.fromisoformat(M[-1][0])-D.timedelta(400)).isoformat()]; hi=max(m[4] for m in J); print(k,'Runden',[(m[2][0][:44],m[2][1],m[2][2],m[0],m[1],m[4]) for m in J[-6:]],'Regionen höchstens',hi)
+                    b=[m for m in J if m[4]>=hi*.6][-1]; S={}
                     for x in b[3]: S[a1(x)]=S.get(a1(x),0)+za(x['population'])
                     o=[]; fe=[]
-                    for n,v in S.items(): q=ort(k,n); o.append([*(q or [n,0,0]),v]); q or fe.append(n)
+                    for n,v in S.items(): q=ort(k,n); o.append([*(q or [FEHLT(n),0,0]),v]); q or fe.append(n)
                     V=[]
                     for m in M:
-                        if m[1]>=hi*.4: V=[y for y in V if y[0]!=tag(m[0])]+[[tag(m[0]),m[1]]]
+                        if m[4]>=hi*.6: V=[y for y in V if y[0]!=tag(m[0])]+[[tag(m[0]),m[1]]]
                     E['v']={'d':[tag(b[2][3]),tag(b[2][4])],'n':b[1],'o':sorted(o,key=lambda y:-y[3]),'u':U,'q':b[2][1],'l':V[-60:]}; print(k,'Vertriebene',b[1],b[0],'ohne Ort',fe[:8])
                 else:
                     # IPC: die Auswertung, deren Zeitraum heute einschließt, sonst die jüngste. Ganzes Land aus der obersten Ebene, Regionen aus Ebene 1 oder als Summe aus Ebene 2
@@ -89,7 +90,7 @@ def hdx():
                     H=[g for g in G if g[0]<=heu<=g[1]] or [max(G,key=lambda g:g[1])]; g=max(H,key=lambda g:(g[0],g[2]=='current')); X=G[g]; ph=lambda Y,p:sum(za(x['population_in_phase']) for x in Y if x['ipc_phase']==p); L0=[x for x in X if eb(x)==0]; e1=1 if any(eb(x)==1 for x in X) else 2; Y=[x for x in X if eb(x)==e1]; T=L0 or Y; S={}
                     for x in Y: S.setdefault(a1(x),[]).append(x)
                     o=[]; fe=[]
-                    for n,W in S.items(): q=ort(k,n); o.append([*(q or [n,0,0]),ph(W,'3+'),ph(W,'4'),ph(W,'5'),ph(W,'all')]); q or fe.append(n)
+                    for n,W in S.items(): q=ort(k,n); o.append([*(q or [FEHLT(n),0,0]),ph(W,'3+'),ph(W,'4'),ph(W,'5'),ph(W,'all')]); q or fe.append(n)
                     E['h']={'d':[tag(g[0]),tag(g[1])],'t':g[2],'p3':ph(T,'3+'),'p4':ph(T,'4'),'p5':ph(T,'5'),'alle':ph(T,'all'),'o':sorted(o,key=lambda y:-y[3]),'u':U}; print(k,'Hunger',g,E['h']['p3'],E['h']['p4'],E['h']['p5'],E['h']['alle'],'ohne Ort',fe[:8],'Zeiträume',sorted(G)[-5:])
             except Exception as e: print('!!',k,was,repr(e)[:160])
     if not O['k'].get('sd',{}).get('v'): raise ValueError('nichts gelesen')

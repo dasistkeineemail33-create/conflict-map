@@ -77,10 +77,11 @@ def see():
     def frag(d,w,fe):
         A=[]
         for o in range(0,40000,1000):
-            for i in range(5): # Der Dienst begrenzt die Abfragen je Minute für alle zusammen
+            for i in range(3): # Der Dienst begrenzt die Abfragen je Minute für alle zusammen
                 q=json.loads(hol(f'{B}{d}/FeatureServer/0/query?'+urllib.parse.urlencode({'where':w,'outFields':fe,'orderByFields':'date','resultOffset':o,'resultRecordCount':1000,'returnGeometry':'false','f':'json'})))
-                if q.get('error',{}).get('code')!=429 or i==4: break
+                if q.get('error',{}).get('code')!=429 or i==2: break
                 time.sleep(35)
+            if 'features' not in q: raise ValueError('PortWatch: '+str(q.get('error',q))[:120])
             L=[x['attributes'] for x in q['features']]; A+=L
             if len(L)<1000: return A
         return A
