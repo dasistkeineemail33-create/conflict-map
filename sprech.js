@@ -26,6 +26,7 @@
     s = s.replace(/\b(\d{1,2})[:.](\d{2})(?=\s?Uhr\b)/g, (m, a, b) => +a + ' UHR ' + (+b || '')).replace(/UHR\s*(\d*)\s?Uhr/g, (m, b) => 'Uhr' + (b ? ' ' + b : '')); // 08:25 Uhr → 8 Uhr 25
     s = s.replace(/\(?\b\d{1,2}:\d{2}(?::\d{2})?\b\)?/g, ' ');                                                                                // Laufzeiten von Videos
     s = s.replace(/(?<=\d)[.](?=\d{1,2}\s?(?:Mio|Mrd|Million|Milliard|%|Prozent|km|Meter|Kilometer))/g, ',');
+    s = s.replace(/(?<!\p{L})den UN(?![\p{L}-])/gu, 'der UN').replace(/(?<=(?:[Ss]traße|[Rr]oute|[Bb]lock|[Rr]eaktor|[Pp]hase|[Zz]one|[Aa]utobahn) )1(?=\s\p{Ll}|\s*[.,;:!?]?\s*$)/gu, 'eins'); // „bei den UN“ wird „bei der UNO“, „Nationalstraße 1 ist“ bleibt eine Nummer
     for (const [a, b] of ABK) s = s.replace(a, b);
     // Tage: „am 24. und 25. Dezember“, „28. Dezember“
     const fall = v => /^(?:am|vom|zum|im|dem|den|des|seit|ab|bis|nach|vor|beim|und|oder|ersten)$/i.test(v) ? 'n' : /^(?:der|die|das)$/i.test(v) ? '' : 'r';
@@ -60,7 +61,7 @@
 
   // ---------- Quellenangabe
   const LAND = { uk: 'ukrainisches', ru: 'russisches', ar: 'arabisches', he: 'israelisches', fa: 'persisches', my: 'birmanisches', es: 'spanischsprachiges', fr: 'französischsprachiges', ht: 'haitianisches', en: 'englischsprachiges' };
-  const nam = s => { s = String(s || '').replace(/\s*\((?:[^)]*)\)/g, '').replace(/^.*,\s*nach\s+/, '').replace(/,.*$/, '').replace(/^https?:\/\//, '').replace(/^www\.|\/.*$/g, '').replace(/^[\s–-]+/, '').trim(); if (/[^\u0000-\u024f\u1e00-\u1eff\u2010-\u201f]/.test(s)) return ''; s = s.replace(/\.(?:com|net|org|info|news|ua|ru|sa|ae|jo|sy|ye|ps|eg|ir|il|qa|kw|fr|es|mx|cu|ht|tv|co|ie|uk|in|media)(?:\.\w\w)?$/i, '').replace(/[-_.]/g, ' ').trim(); return s.length > 1 ? s : ''; };
+  const nam = s => { if (s === 'Britische Regierung') return 'die britische Regierung'; s = String(s || '').replace(/\s*\((?:[^)]*)\)/g, '').replace(/^.*,\s*nach\s+/, '').replace(/,.*$/, '').replace(/^https?:\/\//, '').replace(/^www\.|\/.*$/g, '').replace(/^[\s–-]+/, '').trim(); if (/[^\u0000-\u024f\u1e00-\u1eff\u2010-\u201f]/.test(s)) return ''; s = s.replace(/\.(?:com|net|org|info|news|ua|ru|sa|ae|jo|sy|ye|ps|eg|ir|il|qa|kw|fr|es|mx|cu|ht|tv|co|ie|uk|in|media)(?:\.\w\w)?$/i, '').replace(/[-_.]/g, ' ').trim(); return s.length > 1 ? s : ''; };
   function quelle(e) { const N0 = [...new Set(e.q.map(x => nam(x[1])).filter(Boolean))], N1 = N0.filter(n => !/^(?:WarHistory|Wikipedia|Telegram)$/.test(n)), N = N1.length ? N1 : N0, lager = e.q.length && e.q.every(x => x[2]) ? e.q[0][2] : '';
     if (e.b) return `Beleg: ${e.b}.`; if (lager) return N.length ? `Das meldet nur ${N[0]}, ${lager}.` : `Das meldet nur ein ${lager}.`; if (e.n > 1 && !e.hand) return `Das melden ${wort(e.n)} Quellen.`;
     if (!N.length) return e.sp && LAND[e.sp] ? `Das meldet ein ${LAND[e.sp]} Medium.` : ''; return e.hand && N.length > 1 ? `Das melden ${N[0]} und ${N[1]}.` : `Das meldet ${N[0]}.`; }
