@@ -42,6 +42,7 @@ Haddscha=Hajjah
 Dschasan=Jazan|Jizan|Jisan|Dschisan
 Dschidda=Jeddah|Jidda|Dscheddah
 Nadschran=Najran
+Lgow=Lgowskij|L[’'ʹ]?govskiy|L[’'ʹ]gov|Lgov
 Riad=Riyadh|Riyad|Rijad
 Khartum=Khartoum|Chartum
 al-Faschir=(?:[AE]l[- ])?(?:Fasher|Fashir|Fascher|Faschir)
