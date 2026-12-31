@@ -145,7 +145,7 @@ html.st{overflow:hidden}#start{position:fixed;inset:0;z-index:3000;overflow-y:au
 .ezk{position:absolute;bottom:38px;z-index:5;width:min(300px,100%);max-height:240px;overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 3px 14px #0003;padding:10px 34px 10px 14px;font-size:15px;line-height:1.4}.ezk p{margin:0}.ezk p+p{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.ezx{position:absolute;top:4px;right:4px;width:30px;height:30px;padding:0;border:0;background:none;font-size:20px;color:var(--mut)}
 .dz{margin:8px 0 2px;padding:7px 0 0;border-top:1px dashed var(--line)}
 .tip{position:absolute;top:-6px;pointer-events:none;background:var(--ink);color:var(--bg);padding:3px 9px;border-radius:6px;font-size:14px;white-space:nowrap;transform:translateX(-50%)}
-@media(max-width:899px){:is(#cmp,#w-cmp){margin:4px 0 0}}
+#w-leer{display:none}@media(max-width:899px){:is(#cmp,#w-cmp){margin:4px 0 0}#w-leer:not([hidden]){display:block;flex-basis:100%}}
 </style>
 <section id="time" aria-label="Zeitachse">
 <div class="row">
@@ -248,7 +248,7 @@ details{border-top:1px solid var(--line);padding:11px 0}summary{cursor:pointer;f
 <div id="w-toast" role="status"></div><div id="w-hov" hidden></div>
 </main>
 <section id="w-time" aria-label="Zeitachse">
-<div class="row"><button id="w-play" class="b" aria-label="Zeitraffer starten"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1v14l12-7z"/></svg></button><output id="w-date" class="num"></output><button id="w-now" class="b" hidden>Neuester Stand</button><div id="w-cmp" class="row" role="group" aria-label="Vergleichszeitraum"></div></div>
+<div class="row"><button id="w-play" class="b" aria-label="Zeitraffer starten"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1v14l12-7z"/></svg></button><output id="w-date" class="num"></output><button id="w-now" class="b" hidden>Neuester Stand</button><div id="w-cmp" class="row" role="group" aria-label="Vergleichszeitraum"></div><small id="w-leer" class="mut" hidden></small></div>
 <div id="w-plot"><svg id="w-tl" aria-hidden="true"></svg><input id="w-rng" type="range" step="1" aria-label="Datum auf der Zeitachse"><div id="w-tip" class="tip" hidden></div></div>
 </section>
 <aside id="w-side">
@@ -269,6 +269,6 @@ details{border-top:1px solid var(--line);padding:11px 0}summary{cursor:pointer;f
 <span id="probe" hidden></span>
 
 <script>window.FV={"basis":"c0d942f1","cu":"ef4cc89d","de-cu":"35aceffa","de-ht":"ba429d10","de-me":"b45afd2a","de-mm":"6856f416","de-sd":"a89fe480","de-ua":"bf4e7bb9","de-ye":"38c85f7a","ht":"ee47eb7b","me":"745487e3","mm":"184b1492","opfer-ua":"130ac7d2","reakt":"c17b4ef5","sd":"2e842a1c","verlauf":"035e0807","ye":"2da73fab","zahlen":"16ab550f"}</script>
-<script>(()=>{const L=["leaflet.js?v=5a640ff8","core.js?v=7f235bcd","ereignisse.js?v=73a25a93","data.js?v=b1396d78","infra.js?v=1e066f4c","anlagen.js?v=2d082617","app.js?v=31173de3","sprech.js?v=8e503aea","hand.js?v=cc81c188","mehr.js?v=24a20681","zahl.js?v=c8037a6b","wiki.js?v=b58f6340","verband.js?v=bf1d4c1f","kuba.js?v=e232a70c","haiti.js?v=dad03632","welt.js?v=1ccc9638","werkzeug.js?v=3162ea84","start.js?v=06e9dcd4","worum.js?v=fbb77117","plus.js?v=5e5ce9ca","himmel.js?v=44dd50f3","deepstate.js?v=cf453cad","sprecher.js?v=965bc278"],los=()=>{if(L.da)return;L.da=1;for(const s of L){const e=document.createElement('script');e.src=s;e.async=false;e.onerror=()=>{const p=document.getElementById('st-stand');if(p)p.textContent='Ein Programmteil ließ sich nicht laden. Bitte die Seite neu öffnen.'};document.body.append(e)}};requestAnimationFrame(()=>setTimeout(los,40));setTimeout(los,1500)})()</script>
+<script>(()=>{const L=["leaflet.js?v=5a640ff8","core.js?v=7f235bcd","ereignisse.js?v=73a25a93","data.js?v=b1396d78","infra.js?v=1e066f4c","anlagen.js?v=2d082617","app.js?v=cbecad93","sprech.js?v=8e503aea","hand.js?v=cc81c188","mehr.js?v=24a20681","zahl.js?v=c8037a6b","wiki.js?v=b58f6340","verband.js?v=bf1d4c1f","kuba.js?v=e232a70c","haiti.js?v=dad03632","welt.js?v=77e8f272","werkzeug.js?v=3162ea84","start.js?v=06e9dcd4","worum.js?v=fbb77117","plus.js?v=5e5ce9ca","himmel.js?v=44dd50f3","deepstate.js?v=cf453cad","sprecher.js?v=965bc278"],los=()=>{if(L.da)return;L.da=1;for(const s of L){const e=document.createElement('script');e.src=s;e.async=false;e.onerror=()=>{const p=document.getElementById('st-stand');if(p)p.textContent='Ein Programmteil ließ sich nicht laden. Bitte die Seite neu öffnen.'};document.body.append(e)}};requestAnimationFrame(()=>setTimeout(los,40));setTimeout(los,1500)})()</script>
 </body>
 </html>
