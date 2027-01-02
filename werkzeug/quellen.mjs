@@ -64,7 +64,7 @@ mo|mehr|fa|https://www.mehrnews.com/rss|Mehr|halbstaatliche iranische Agentur
 mo|fars|fa|https://t.me/s/farsna|Fars|Agentur nahe den Revolutionsgarden
 mo|bbcfa|fa|https://feeds.bbci.co.uk/persian/rss.xml|BBC Persisch|
 mo|dwfa|fa|https://rss.dw.com/xml/rss-per-all|Deutsche Welle|
-mo|aawsat|ar|https://aawsat.com/feed|Asharq al-Awsat|saudisches Blatt
+mo|aawsat|ar|https://aawsat.com/feed|Asharq Al-Awsat|saudisches Blatt
 mo|shafaqen|en|https://shafaq.com/rss/en|Shafaq|
 mo|aljazeeraen|en|https://www.aljazeera.com/xml/rss/all.xml|Al Jazeera|
 mo|arabnews|en|https://www.arabnews.com/rss.xml|Arab News|saudisches Blatt
