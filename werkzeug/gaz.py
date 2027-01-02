@@ -1,7 +1,7 @@
 # Ortsverzeichnis aus GeoNames (CC BY 4.0), einmal im Monat neu
 import urllib.request,zipfile,io,json,gzip,sys
 H={'User-Agent':'Conflict-Map/3.0 (privat, nicht kommerziell)'}; out={}
-for cc in 'UA RU SD YE MM IL PS LB SY IR IQ JO SA CU HT ET'.split():
+for cc in 'UA RU SD YE MM IL PS LB SY IR IQ JO SA KW BH QA AE OM CU HT ET'.split():
     b=urllib.request.urlopen(urllib.request.Request('https://download.geonames.org/export/dump/'+cc+'.zip',headers=H),timeout=300).read(); z=zipfile.ZipFile(io.BytesIO(b)); L=[]
     for l in io.TextIOWrapper(z.open(cc+'.txt'),'utf8'):
         f=l.rstrip('\n').split('\t')

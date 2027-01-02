@@ -1,6 +1,6 @@
 // Conflict-Map: Weltübersicht als Startseite, Suche über alle Karten, „neu seit dem letzten Besuch“, Opfer und Luftangriffe der Ukraine, Ablage für die Ansicht auf claude.ai
 (() => {
-  const H = window.Lage, C = Core, { esc, nf, df, utc, store, swatch, mx, my } = H, A1 = Mehr.A1, $ = i => document.getElementById(i), K = ['ua', 'me', 'sd', 'ye', 'mm', 'cu', 'ht'], NAME = { ua: 'Ukraine', me: 'Naher Osten', sd: 'Sudan', ye: 'Jemen', mm: 'Myanmar', cu: 'Kuba', ht: 'Haiti' }, KZ = { day: 'numeric', month: 'short' }, heute = Mehr.heute;
+  const H = window.Lage, C = Core, { esc, nf, df, utc, store, swatch, mx, my } = H, A1 = Mehr.A1, $ = i => document.getElementById(i), K = ['ua', 'mo', 'me', 'sd', 'ye', 'mm', 'cu', 'ht'], NAME = { ua: 'Ukraine', mo: 'Mittlerer Osten', me: 'Naher Osten', sd: 'Sudan', ye: 'Jemen', mm: 'Myanmar', cu: 'Kuba', ht: 'Haiti' }, KZ = { day: 'numeric', month: 'short' }, heute = Mehr.heute;
 
   // ---------- Ablage: Die installierte App legt jede neu geholte Datei gepackt ab, die Ansicht auf claude.ai liest sie von dort
   const b64 = a => { let s = ''; for (let i = 0; i < a.length; i += 32768) s += String.fromCharCode(...a.subarray(i, i + 32768)); return btoa(s); }, un64 = t => { const b = atob(t), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; };
@@ -67,5 +67,5 @@ ${OP ? `<section><h2>Tote je Monat laut UCDP</h2><p class="mut">Beste Schätzung
   // Übersetzungen neuer Meldungen vom Automaten
   Mehr.lade('de.json', 60).then(o => { if (o) { C.deZu(o); H.neuZeichnen?.(); if (Welt.W) Welt.refresh(); } });
   // Beginn: Startseite, außer ein Link führt direkt auf eine Karte
-  if (warte = window.StartWahl || null) waehle(warte); else if (/^#(ua|sd|ye|mm|me|cu|ht)\//.test(location.hash)) zu(); else { fuell(); laden(); }
+  if (warte = window.StartWahl || null) waehle(warte); else if (/^#(ua|sd|ye|mm|mo|me|cu|ht)\//.test(location.hash)) zu(); else { fuell(); laden(); }
 })();

@@ -17,7 +17,7 @@ tz=lambda s:(D.date.fromisoformat(s[:10])-D.date(1970,1,1)).days; heute=(D.datet
 Z=lies('zahlen.json',{}); S=Z.setdefault('stand',{}); F={}
 def teil(n,alle=0):
     def w(f):
-        if alle and jetzt-S.get(n,0)<alle*36e5 and Z.get(n) is not None and not (n=='strom' and 'une' not in Z): return
+        if alle and jetzt-S.get(n,0)<alle*36e5 and Z.get(n) is not None and not (n=='strom' and 'une' not in Z) and not (n=='see' and 'iranhaefen' not in Z['see'] and jetzt-S.get('seeVersuch',0)>20*36e5) and not (n=='tote' and 'mo' not in Z['tote']): return
         try: f(); S[n]=jetzt; print('ok',n)
         except Exception as e: F[n]=str(e)[:140]; print('!!',n,F[n])
     return w
@@ -90,6 +90,16 @@ def see():
     H={}
     for x in frag('Daily_Ports_Data',"date >= '"+ab+"' AND country IN ('Cuba','Haiti')",'date,country,portcalls,portcalls_tanker'): t=H.setdefault('hafen_'+{'Cuba':'cu','Haiti':'ht'}[x['country']],{}).setdefault(tz(x['date']),[0,0]); t[0]+=x['portcalls'] or 0; t[1]+=x['portcalls_tanker'] or 0
     for k in H: X[k]=[[d]+H[k][d] for d in sorted(H[k])]
+    # Häfen am Golf: Summe je Tag, einmal für den Iran und einmal für die arabischen Nachbarn
+    S['seeVersuch']=jetzt
+    for k,L in {'iranhaefen':['IRN'],'golfhaefen':['SAU','KWT','QAT','BHR','ARE','OMN','IRQ']}.items():
+        try:
+            ab2='2025-06-01' if len(alt.get(k,[]))<200 else ab; st=json.dumps([{'statisticType':'sum','onStatisticField':'portcalls','outStatisticFieldName':'n'},{'statisticType':'sum','onStatisticField':'portcalls_tanker','outStatisticFieldName':'t'}])
+            q=json.loads(hol(f'{B}Daily_Ports_Data/FeatureServer/0/query?'+urllib.parse.urlencode({'where':"date >= '"+ab2+"' AND ISO3 IN ("+','.join("'"+i+"'" for i in L)+")",'groupByFieldsForStatistics':'date','outStatistics':st,'orderByFields':'date','returnGeometry':'false','f':'json'})))
+            if 'features' not in q: raise ValueError(str(q.get('error',q))[:120])
+            W=[x['attributes'] for x in q['features']]; W=[[tz(x['date']) if isinstance(x['date'],str) else int(x['date']/864e5),round(x.get('n') or x.get('N') or 0),round(x.get('t') or x.get('T') or 0)] for x in W if x.get('date')]
+            if len(W)>20: X[k]=sorted(W)
+        except Exception as e: F['see-'+k]=str(e)[:120]; print('!! Häfen',k,str(e)[:120])
     for k,L in alt.items(): da={x[0] for x in X.get(k,[])}; X[k]=sorted([x for x in L if x[0] not in da]+X.get(k,[]))
     if len(X.get('hormus',[]))<300: raise ValueError('zu wenige Tage')
     Z['see']=X
@@ -99,7 +109,7 @@ def tote():
     # ACLED über HDX: Tote je Monat aus politischer Gewalt
     from python_calamine import CalamineWorkbook
     X={}
-    for k,L in {'ht':['haiti'],'ua':['ukraine'],'sd':['sudan'],'ye':['yemen'],'mm':['myanmar'],'me':['palestine','israel','lebanon','syria','iran','iraq']}.items():
+    for k,L in {'ht':['haiti'],'ua':['ukraine'],'sd':['sudan'],'ye':['yemen'],'mm':['myanmar'],'me':['palestine','israel','lebanon','syria'],'mo':['iran','iraq']}.items():
         T=collections.Counter(); E=collections.Counter()
         for n in L:
             r=json.loads(hol(f'https://data.humdata.org/api/3/action/package_show?id={n}-acled-conflict-data'))['result']; u=[x for x in r['resources'] if 'political_violence' in x['name']][0]['url']; it=iter(CalamineWorkbook.from_filelike(io.BytesIO(hol(u,True,t=180))).get_sheet_by_name('Data').to_python()); h=[str(x) for x in next(it)]; y,m,fa,ev=(h.index(q) for q in ('Year','Month','Fatalities','Events'))
@@ -115,13 +125,19 @@ def flug():
     kat=lambda t:next((k for k,r in K if re.search(r,t or '')),'sonst'); L=lies('flug-tage.json',{}); d=L.setdefault(str(heute),{'n':0,'f':{}}); d['n']+=1
     for a in B: d['f'][a['hex']]=[a.get('t') or '?',(a.get('flight') or '').strip(),kat(a.get('t'))]
     for k in [k for k in L if int(k)<heute-120]: del L[k]
-    leg('flug-tage.json',L); Z['flug']={'z':jetzt,'jetzt':[[a['hex'],a.get('t') or '',(a.get('flight') or '').strip(),round(a['lat'],3),round(a['lon'],3),a.get('track') or 0,a.get('alt_baro') if a.get('alt_baro')!='ground' else 0,kat(a.get('t'))] for a in B],'tage':[[int(k)]+[sum(1 for x in L[k]['f'].values() if x[2]==q) for q in ('tank','trans','aufk','kampf','heli','sonst')]+[L[k]['n']] for k in sorted(L,key=int)]}
+    leg('flug-tage.json',L)
+    # Dasselbe für den Golf und seine Nachbarn, nur die Zahl je Tag
+    G=[a for a in A if 12<a.get('lat',0)<42 and 32<a.get('lon',0)<66 and a.get('t') not in ('TWR','GND')]; M=lies('flug-golf.json',{}); d=M.setdefault(str(heute),{'n':0,'f':{}}); d['n']+=1
+    for a in G: d['f'][a['hex']]=kat(a.get('t'))
+    for k in [k for k in M if int(k)<heute-120]: del M[k]
+    leg('flug-golf.json',M); Z['flugG']={'z':jetzt,'tage':[[int(k)]+[sum(1 for x in M[k]['f'].values() if x==q) for q in ('tank','trans','aufk','kampf','heli','sonst')]+[M[k]['n']] for k in sorted(M,key=int)]}
+    Z['flug']={'z':jetzt,'jetzt':[[a['hex'],a.get('t') or '',(a.get('flight') or '').strip(),round(a['lat'],3),round(a['lon'],3),a.get('track') or 0,a.get('alt_baro') if a.get('alt_baro')!='ground' else 0,kat(a.get('t'))] for a in B],'tage':[[int(k)]+[sum(1 for x in L[k]['f'].values() if x[2]==q) for q in ('tank','trans','aufk','kampf','heli','sonst')]+[L[k]['n']] for k in sorted(L,key=int)]}
 
 @teil('warn',2)
 def warn():
     W={}
     try:
-        s=hol('https://www.easa.europa.eu/en/domains/air-operations/czibs'); O={'Ukraine':'ua','Russian':'ua','Iran':'me','Iraq':'me','Lebanon':'me','Syria':'me','Israel':'me','Jordan':'me','Saudi':'me','Persian':'me','Yemen':'ye','Sudan':'sd','Myanmar':'mm','Haiti':'ht','Cuba':'cu','Venezuela':'cu'}; DE={'Ukraine':'Ukraine','the Russian Federation':'Russland','Iran':'Iran','Iraq':'Irak','Lebanon':'Libanon','Syria':'Syrien','Israel':'Israel','Jordan':'Jordanien','Saudi Arabia':'Saudi-Arabien','the Persian Gulf and Gulf of Oman':'Persischer Golf und Golf von Oman','Yemen – Sana’a Flight Information Region':'Jemen, Fluginformationsgebiet Sanaa','Sudan':'Sudan','Haiti':'Haiti','Cuba':'Kuba','Myanmar':'Myanmar'}; E=[]; iso=lambda x:'-'.join(reversed(x.strip().split('/')))
+        s=hol('https://www.easa.europa.eu/en/domains/air-operations/czibs'); O={'Ukraine':'ua','Russian':'ua','Iran':'mo','Iraq':'mo','Lebanon':'me','Syria':'me','Israel':'me','Jordan':'mo','Saudi':'mo','Persian':'mo','Kuwait':'mo','Bahrain':'mo','Qatar':'mo','Emirates':'mo','Oman':'mo','Yemen':'ye','Sudan':'sd','Myanmar':'mm','Haiti':'ht','Cuba':'cu','Venezuela':'cu'}; DE={'Ukraine':'Ukraine','the Russian Federation':'Russland','Iran':'Iran','Iraq':'Irak','Lebanon':'Libanon','Syria':'Syrien','Israel':'Israel','Jordan':'Jordanien','Kuwait':'Kuwait','Bahrain':'Bahrain','Qatar':'Katar','the United Arab Emirates':'Vereinigte Arabische Emirate','United Arab Emirates':'Vereinigte Arabische Emirate','Oman':'Oman','Saudi Arabia':'Saudi-Arabien','the Persian Gulf and Gulf of Oman':'Persischer Golf und Golf von Oman','Yemen – Sana’a Flight Information Region':'Jemen, Fluginformationsgebiet Sanaa','Sudan':'Sudan','Haiti':'Haiti','Cuba':'Kuba','Myanmar':'Myanmar'}; E=[]; iso=lambda x:'-'.join(reversed(x.strip().split('/')))
         for r in re.findall(r'<tr[^>]*>(.*?)</tr>',s,flags=re.S):
             if 'cz-status-Active' not in r: continue
             d=re.findall(r'(\d\d/\d\d/\d{4})',r); t=stripped(re.search(r'cz-title">(.*?)</div>',r,flags=re.S).group(1)).replace('Airspace of ',''); nr=stripped(re.search(r'czib_number">(.*?)</div>',r,flags=re.S).group(1)); u=re.search(r'href="([^"]+)"',r); k=next((v for a,v in O.items() if a in t),None)
@@ -138,7 +154,7 @@ def warn():
     try:
         s=hol('https://www.faa.gov/air_traffic/publications/us_restrictions'); A=[]
         for t,b in re.findall(r'<h2[^>]*>(.*?)</h2>(.*?)(?=<h2)',s,flags=re.S):
-            n=stripped(t); k={'Haiti':'ht','Cuba':'cu','Iran':'me','Iraq':'me','Syria':'me','Persian Gulf and Gulf of Oman':'me','Saudi Arabia':'me','Yemen':'ye','Ukraine':'ua','Russian Federation':'ua','Sudan':'sd'}.get(n)
+            n=stripped(t); k={'Haiti':'ht','Cuba':'cu','Iran':'mo','Iraq':'mo','Syria':'me','Persian Gulf and Gulf of Oman':'mo','Saudi Arabia':'mo','Yemen':'ye','Ukraine':'ua','Russian Federation':'ua','Sudan':'sd'}.get(n)
             if k:
                 for u,x in re.findall(r'<a[^>]*href="([^"#]+\.pdf)"[^>]*>(.*?)</a>',b,flags=re.S):
                     if re.search('NOTAM|SFAR|Special Federal',stripped(x)) and 'Background' not in stripped(x): A.append([k,n,stripped(x)[:240],urllib.parse.urljoin('https://www.faa.gov/air_traffic/publications/us_restrictions/',html.unescape(u))])
@@ -146,7 +162,7 @@ def warn():
     except Exception as e: F['faa']=str(e)[:90]
     try:
         L=json.loads(hol('https://msi.nga.mil/api/publications/broadcast-warn?output=json&status=active',t=40)); L=L.get('broadcast-warn',L) if isinstance(L,dict) else L
-        KW={'cu':'CUBA|FLORIDA|WINDWARD|YUCATAN|BAHAMA|CARIBBEAN','ht':'HAITI|HISPANIOLA|WINDWARD','me':'HORMUZ|PERSIAN|OMAN|LEBANON|SYRIA|ISRAEL','ye':'RED SEA|ADEN|BAB EL|YEMEN','ua':'BLACK SEA|AZOV'}; W['nga']=[[k,f"NAVAREA {x.get('navArea')} {x.get('msgNumber')}/{x.get('msgYear')}",(x.get('text') or '')[:600],x.get('issueDate')] for x in L for k,r in KW.items() if re.search(r,(x.get('text') or '')[:260],re.I)][:80]
+        KW={'cu':'CUBA|FLORIDA|WINDWARD|YUCATAN|BAHAMA|CARIBBEAN','ht':'HAITI|HISPANIOLA|WINDWARD','mo':'HORMUZ|PERSIAN|OMAN','me':'LEBANON|SYRIA|ISRAEL','ye':'RED SEA|ADEN|BAB EL|YEMEN','ua':'BLACK SEA|AZOV'}; W['nga']=[[k,f"NAVAREA {x.get('navArea')} {x.get('msgNumber')}/{x.get('msgYear')}",(x.get('text') or '')[:600],x.get('issueDate')] for x in L for k,r in KW.items() if re.search(r,(x.get('text') or '')[:260],re.I)][:80]
     except Exception as e: F['nga']=str(e)[:90]
     if not W: raise ValueError('keine Warnquelle erreichbar')
     Z['warn']={**Z.get('warn',{}),**W}

@@ -1,7 +1,7 @@
 // Conflict-Map: Sprecher, gemeinsamer Teil für App und Automatik. Wählt die Meldungen der letzten drei Tage aus und schreibt sie so um, dass eine Stimme sie richtig liest.
 // Der Wortlaut bleibt: Es werden nur Zahlen, Daten, Einheiten und Abkürzungen ausgeschrieben und die Quelle genannt.
 ((w, f) => { const o = f(); if (typeof module === 'object' && module.exports) module.exports = o; else w.Sprech = o; })(typeof window === 'object' ? window : globalThis, () => {
-  const K = ['ua', 'me', 'sd', 'ye', 'mm', 'cu', 'ht'], AUS = { ua: 'aus der Ukraine', me: 'aus dem Nahen Osten', sd: 'aus dem Sudan', ye: 'aus dem Jemen', mm: 'aus Myanmar', cu: 'aus Kuba', ht: 'aus Haiti' };
+  const K = ['ua', 'mo', 'me', 'sd', 'ye', 'mm', 'cu', 'ht'], AUS = { ua: 'aus der Ukraine', mo: 'aus dem Mittleren Osten', me: 'aus dem Nahen Osten', sd: 'aus dem Sudan', ye: 'aus dem Jemen', mm: 'aus Myanmar', cu: 'aus Kuba', ht: 'aus Haiti' };
   const h53 = s => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36); };
 
   // ---------- Zahlen in Worten
